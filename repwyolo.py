@@ -14,6 +14,7 @@ IP = "192.168.100.159"
 # 1. SETUP: Fix the stream timeout and load YOLO
 os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp"
 model = YOLO("yolo11n.pt")  # or "yolov8n.pt" if you prefer
+IMAGE_PATH = "/mnt/ramdisk/snapshot.jpg"
 
 URL = f"rtsp://{USER}:{PASS}@{IP}:554/stream1"
 
@@ -43,7 +44,7 @@ def process_inventory():
 
         # 5. SAVE ANNOTATED IMAGE
         annotated_frame = results.plot() # Draws bounding boxes and labels
-        cv2.imwrite("inventory_result.jpg", annotated_frame)
+        cv2.imwrite(IMAGE_PATH, annotated_frame)
         print("Annotated image saved as 'inventory_result.jpg'")
     cap.release()
 

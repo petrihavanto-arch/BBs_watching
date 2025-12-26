@@ -1,0 +1,6 @@
+.venv/
+*.jpg
+*.png
+*.pt
+.idea/
+
