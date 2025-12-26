@@ -2,14 +2,15 @@ import cv2
 import os
 from ultralytics import YOLO
 from collections import Counter
-from dotenv import load_dotenv
 
+from time import sleep
+from dotenv import load_dotenv
 load_dotenv()
 
 # 2. Configuration (Use the 'Camera Account' username/password, NOT your email)
 USER = os.getenv("TP_USER")
 PASS = os.getenv("TP_PASS")
-IP = "192.168.100.159"
+IP = "192.168.100.158"
 
 # 1. SETUP: Fix the stream timeout and load YOLO
 os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp"
@@ -46,6 +47,7 @@ def process_inventory():
         annotated_frame = results.plot() # Draws bounding boxes and labels
         cv2.imwrite(IMAGE_PATH, annotated_frame)
         print("Annotated image saved as 'inventory_result.jpg'")
+        sleep(1)
     cap.release()
 
 if __name__ == "__main__":

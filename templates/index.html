@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tapo C530WS AI Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background: #1a1a1a; color: #e0e0e0; margin: 0; padding: 20px; }
+        .container { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+        .box { background: #2d2d2d; padding: 15px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); width: 45%; min-width: 400px; }
+        img { width: 100%; border-radius: 5px; border: 1px solid #444; }
+        #inventory { background: #004d40; color: #b2dfdb; padding: 15px; border-radius: 8px; font-size: 1.2em; margin: 20px auto; max-width: 800px; border: 1px solid #00695c; }
+        .btn { display: inline-block; background: #0288d1; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 10px; font-weight: bold; transition: background 0.3s; cursor: pointer; border: none; }
+        .btn:hover { background: #039be5; }
+        .status { font-size: 0.8em; color: #888; margin-top: 5px; }
+        span.item-tag { background: #333; padding: 4px 10px; border-radius: 4px; border-left: 3px solid #0f0; margin: 0 5px; }
+    </style>
+</head>
+<body>
+    <h1>Warehouse AI Inventory</h1>
+    <div id="inventory">Detecting objects...</div>
+    
+    <div class="container">
+        <div class="box">
+            <h3>Annotated Feed</h3>
+            <img id="anno" src="/image/annotated">
+            <a href="/image/annotated?download=true" class="btn">Download Snapshot</a>
+            <div class="status" id="last_update">Last sync: --:--:--</div>
+        </div>
+        <div class="box">
+            <h3>Reference (Original)</h3>
+            <img id="orig" src="/image/original">
+        </div>
+    </div>
+
+    <script>
+        function refresh() {
+            const ts = new Date().getTime();
+            const now = new Date().toLocaleTimeString();
+            
+            // Bypass browser cache with timestamp
+            document.getElementById('orig').src = "/image/original?t=" + ts;
+            document.getElementById('anno').src = "/image/annotated?t=" + ts;
+            document.getElementById('last_update').innerText = "Last sync: " + now;
+            
+            fetch('/api/inventory').then(r => r.json()).then(data => {
+                let html = "<b>Current Inventory:</b><br><br>";
+                let items = Object.entries(data);
+                if (items.length === 0) { html += "Nothing detected."; }
+                else {
+                    items.forEach(([item, count]) => {
+                        html += `<span class="item-tag">${item.toUpperCase()}: ${count}</span>`;
+                    });
+                }
+                document.getElementById('inventory').innerHTML = html;
+            });
+        }
+        setInterval(refresh, 2000);
+    </script>
+</body>
+</html>
+
