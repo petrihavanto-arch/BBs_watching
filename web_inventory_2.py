@@ -19,8 +19,7 @@ RAM_DISK = "/mnt/ramdisk"
 ORIGINAL_IMG = os.path.join(RAM_DISK, "original.jpg")
 ANNOTATED_IMG = os.path.join(RAM_DISK, "annotated.jpg")
 
-sleeptime=0.5
-
+sleeptime = os.getenv("SLEEP_TIME")
 
 class LiveCamera:
     def __init__(self, url):

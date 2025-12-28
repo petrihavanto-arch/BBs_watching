@@ -24,6 +24,8 @@ LAMP_S_PORT=os.getenv("LAMP_SERVER_PORT")
 LAMP_API_URL_ADD = f"http://{LAMP_S_IP}:{LAMP_S_PORT}/add"
 LAMP_API_URL_OFF = f"http://{LAMP_S_IP}:{LAMP_S_PORT}/off"
 
+sleeptime = os.getenv("SLEEP_TIME")
+
 MOVE_THRESHOLD = 40        # Sensitivity: lower is more sensitive
 
 
@@ -117,4 +119,4 @@ while True:
         requests.get(LAMP_API_URL_OFF, timeout=5)
 
 
-    time.sleep(2)
+    time.sleep(sleeptime)
