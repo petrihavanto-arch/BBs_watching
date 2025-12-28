@@ -3,19 +3,28 @@ import time
 import math
 import os
 
+from suntime import Sun
+from datetime import datetime, timezone
+import logging
+
 from dotenv import load_dotenv
 load_dotenv()
 
-PI_IP = os.getenv("PIC_SERVER_IP")
-PORT = os.getenv("PIC_SERVER_PORT")
 
-# --- CONFIG ---
-PI_IP = "192.168.100.136"  # Replace with your Pi's IP
-API_URL = f"http://{PI_IP}:{PORT}/api/inventory"
+logger = logging.getLogger(__name__)
+#logging.basicConfig(filename='movdet.log', encoding='utf-8', level=logging.DEBUG)
+logging.basicConfig(encoding='utf-8', level=logging.INFO,format='%(asctime)s %(message)s')
 
-MOVE_THRESHOLD = 25        # Sensitivity: lower is more sensitive
+PIC_IP = os.getenv("PIC_SERVER_IP")
+PIC_PORT = os.getenv("PIC_SERVER_PORT")
+PIC_API_URL = f"http://{PIC_IP}:{PIC_PORT}/api/inventory"
 
+LAMP_S_IP=os.getenv("LAMP_SERVER_IP")
+LAMP_S_PORT=os.getenv("LAMP_SERVER_PORT")
+LAMP_API_URL_ADD = f"http://{LAMP_S_IP}:{LAMP_S_PORT}/add"
+LAMP_API_URL_OFF = f"http://{LAMP_S_IP}:{LAMP_S_PORT}/off"
 
+MOVE_THRESHOLD = 40        # Sensitivity: lower is more sensitive
 
 
 class MovementMonitor:
@@ -24,6 +33,8 @@ class MovementMonitor:
         self.target_items = target_items  # List of items to watch (e.g., ['person', 'box'])
         self.timeout_seconds = timeout_minutes * 60
         self.last_move_time = time.time()  # Initialize with current time
+        logging.info("Starting")
+        logging.info(f"Pic API:{PIC_API_URL}")
 
     def calculate_distance(self, p1, p2):
         return math.sqrt((p1[0] - p2[0])**2 + (p1[1] - p2[1])**2)
@@ -36,9 +47,10 @@ class MovementMonitor:
 
     def check_movement(self):
         try:
-            response = requests.get(API_URL, timeout=5)
+            response = requests.get(PIC_API_URL, timeout=5)
             data = response.json()
             current_entities = data.get('entities', [])
+            print(current_entities)
 
             movement_occurred = False
 
@@ -55,7 +67,10 @@ class MovementMonitor:
                                 # MOVEMENT DETECTED
                                 movement_occurred = True
                                 self.last_move_time = time.time() # RESET TIMER
-                                print(f"-> Detected movement of {current['label']}! Timer reset.")
+                                logging.info(f"-> Detected movement of {current['label']}! Timer reset.")
+                                if is_nighttime():
+                                    requests.get(LAMP_API_URL_ADD)
+
 
             self.prev_entities = current_entities
             return movement_occurred, data.get('counts', {})
@@ -63,13 +78,32 @@ class MovementMonitor:
         except Exception as e:
             return False, {"error": str(e)}
 
+
+def is_nighttime(lat=60.20, lon=24.65):
+    """Returns True if the current local time is between sunset and sunrise."""
+    sun = Sun(lat, lon)
+
+    # Get today's sunrise and sunset in UTC
+    # Note: suntime handles the solar math; we compare in UTC to avoid timezone headaches
+    try:
+        today_sr = sun.get_sunrise_time()
+        today_ss = sun.get_sunset_time()
+        now = datetime.now(timezone.utc)
+
+        # If it's before sunrise or after sunset, it's nighttime
+        if now < today_sr or now > today_ss:
+            return True
+        return False
+    except ValueError:
+        # This handles 'Polar Day' or 'Polar Night' in Northern Finland
+        # where the sun might not set or rise at all.
+        return False
 # --- EXECUTION ---
 
 # Parameters: Watch for people and boxes, reset timer to 10 minutes
-monitor = MovementMonitor(target_items=['person', 'dog', 'cat', 'car'], timeout_minutes=10)
+monitor = MovementMonitor(target_items=['person', 'dog', 'cat', 'car'], timeout_minutes=0.5)
 
-print(f"Monitoring for: {monitor.target_items}")
-
+debug.info(f"Monitoring for: {monitor.target_items}")
 while True:
     moved, counts = monitor.check_movement()
 
@@ -79,6 +113,8 @@ while True:
     if remaining > 0:
         print(f"[{mins:02d}:{secs:02d}] Status: OK | Items: {counts}")  #, end="\r"
     else:
-        print(f"[00:00] ALERT: No movement detected for 10 minutes!          ")
+        logging.info(f"[00:00] ALERT: No movement detected for 10 minutes!          ")
+        requests.get(LAMP_API_URL_OFF, timeout=5)
+
 
     time.sleep(2)
