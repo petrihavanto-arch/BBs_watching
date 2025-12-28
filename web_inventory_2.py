@@ -19,7 +19,7 @@ RAM_DISK = "/mnt/ramdisk"
 ORIGINAL_IMG = os.path.join(RAM_DISK, "original.jpg")
 ANNOTATED_IMG = os.path.join(RAM_DISK, "annotated.jpg")
 
-sleeptime=1
+sleeptime=0.5
 
 
 class LiveCamera:
