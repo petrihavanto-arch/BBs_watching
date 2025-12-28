@@ -19,6 +19,8 @@ RAM_DISK = "/mnt/ramdisk"
 ORIGINAL_IMG = os.path.join(RAM_DISK, "original.jpg")
 ANNOTATED_IMG = os.path.join(RAM_DISK, "annotated.jpg")
 
+sleeptime=1
+
 
 class LiveCamera:
     def __init__(self, url):
@@ -31,7 +33,7 @@ class LiveCamera:
         while not self.stopped:
             if not self.cap.grab():
                 self.cap.open(RTSP_URL)
-                time.sleep(2)
+                time.sleep(sleeptime)
                 continue
             success, frame = self.cap.retrieve()
             if success:
@@ -77,7 +79,7 @@ def processing_worker():
 
             cv2.imwrite(ANNOTATED_IMG, results.plot())
             cv2.imwrite(ORIGINAL_IMG, frame)
-        time.sleep(2)
+        time.sleep(sleeptime)
         
         
 @app.route('/')
