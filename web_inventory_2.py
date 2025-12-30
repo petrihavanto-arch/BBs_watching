@@ -1,3 +1,5 @@
+#! /usr/bin/env python3
+
 import cv2
 import os
 import time
@@ -19,7 +21,12 @@ RTSP_URL = f"rtsp://{USER}:{PASS}@{IP}:554/stream1"
 os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp"
 RAM_DISK = "/mnt/ramdisk"
 ORIGINAL_IMG = os.path.join(RAM_DISK, "original.jpg")
+ORIGINAL_IMG_NEW = ORIGINAL_IMG+".new.jpg"
+
 ANNOTATED_IMG = os.path.join(RAM_DISK, "annotated.jpg")
+ANNOTATED_IMG_NEW = ANNOTATED_IMG+".new.jpg"
+
+print (ANNOTATED_IMG_NEW)
 
 sleeptime = float(os.getenv("SLEEP_TIME"))
 
@@ -81,8 +88,10 @@ def processing_worker():
                 "entities": current_detections
             }
 
-            cv2.imwrite(ANNOTATED_IMG, results.plot())
-            cv2.imwrite(ORIGINAL_IMG, frame)
+            cv2.imwrite(ANNOTATED_IMG_NEW, results.plot())
+            cv2.imwrite(ORIGINAL_IMG_NEW, frame)
+            os.rename(ANNOTATED_IMG_NEW, ANNOTATED_IMG)
+            os.rename(ORIGINAL_IMG_NEW, ORIGINAL_IMG)
         time.sleep(sleeptime)
         
         
