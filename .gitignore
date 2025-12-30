@@ -3,4 +3,7 @@
 *.png
 *.pt
 .idea/
+.env
+
+
 

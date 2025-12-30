@@ -2,6 +2,8 @@ import cv2
 import os
 import time
 import threading
+import logging
+
 from flask import Flask, send_file, jsonify, render_template, request
 from ultralytics import YOLO
 from collections import Counter
@@ -46,6 +48,9 @@ cam = LiveCamera(RTSP_URL)
 model = YOLO("yolo11n.pt")
 inventory_data = {}
 app = Flask(__name__)
+log = logging.getLogger('werkzeug')
+log.setLevel(logging.ERROR)
+
 
 
 def processing_worker():
