@@ -1,7 +1,12 @@
+#! /usr/bin/env python3
+
 import cv2
 import os
 import time
 import threading
+import logging
+
+
 from flask import Flask, send_file, jsonify, render_template, request
 from ultralytics import YOLO
 from collections import Counter
@@ -17,8 +22,14 @@ RTSP_URL = f"rtsp://{USER}:{PASS}@{IP}:554/stream1"
 os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp"
 RAM_DISK = "/mnt/ramdisk"
 ORIGINAL_IMG = os.path.join(RAM_DISK, "original.jpg")
-ANNOTATED_IMG = os.path.join(RAM_DISK, "annotated.jpg")
+ORIGINAL_IMG_NEW = ORIGINAL_IMG+".new.jpg"
 
+ANNOTATED_IMG = os.path.join(RAM_DISK, "annotated.jpg")
+ANNOTATED_IMG_NEW = ANNOTATED_IMG+".new.jpg"
+
+print (ANNOTATED_IMG_NEW)
+
+sleeptime = float(os.getenv("SLEEP_TIME"))
 
 class LiveCamera:
     def __init__(self, url):
@@ -31,7 +42,7 @@ class LiveCamera:
         while not self.stopped:
             if not self.cap.grab():
                 self.cap.open(RTSP_URL)
-                time.sleep(2)
+                time.sleep(sleeptime)
                 continue
             success, frame = self.cap.retrieve()
             if success:
@@ -45,19 +56,46 @@ cam = LiveCamera(RTSP_URL)
 model = YOLO("yolo11n.pt")
 inventory_data = {}
 app = Flask(__name__)
+log = logging.getLogger('werkzeug')
+log.setLevel(logging.ERROR)
+
+
 
 def processing_worker():
     global inventory_data
     while True:
         frame = cam.get_frame()
         if frame is not None:
-            cv2.imwrite(ORIGINAL_IMG, frame)
             results = model(frame, verbose=False)[0]
-            detections = [results.names[int(c)] for c in results.boxes.cls]
-            inventory_data = dict(Counter(detections))
-            cv2.imwrite(ANNOTATED_IMG, results.plot())
-        time.sleep(2)
 
+            # Create a list of detections with coordinates
+            current_detections = []
+            for box in results.boxes:
+                # Get coordinates [x1, y1, x2, y2]
+                coords = box.xyxy[0].tolist()
+                label = results.names[int(box.cls[0])]
+
+                # Calculate center point
+                center_x = (coords[0] + coords[2]) / 2
+                center_y = (coords[1] + coords[3]) / 2
+
+                current_detections.append({
+                    "label": label,
+                    "center": [center_x, center_y]
+                })
+
+            inventory_data = {
+                "counts": dict(Counter([d['label'] for d in current_detections])),
+                "entities": current_detections
+            }
+
+            cv2.imwrite(ANNOTATED_IMG_NEW, results.plot())
+            cv2.imwrite(ORIGINAL_IMG_NEW, frame)
+            os.rename(ANNOTATED_IMG_NEW, ANNOTATED_IMG)
+            os.rename(ORIGINAL_IMG_NEW, ORIGINAL_IMG)
+        time.sleep(sleeptime)
+        
+        
 @app.route('/')
 def index():
     # This now looks for templates/index.html
