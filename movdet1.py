@@ -1,3 +1,5 @@
+#! /usr/bin/env python3
+
 import requests
 import time
 import math
@@ -115,7 +117,7 @@ while True:
     if remaining > 0:
         print(f"[{mins:02d}:{secs:02d}] Status: OK | Items: {counts}")  #, end="\r"
     else:
-        logging.info(f"[00:00] ALERT: No movement detected for 10 minutes!          ")
+        logging.info(f"---------[00:00] ALERT: No movement detected----------")
         requests.get(LAMP_API_URL_OFF, timeout=5)
 
 
