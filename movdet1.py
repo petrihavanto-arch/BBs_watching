@@ -105,7 +105,7 @@ def is_nighttime(lat=60.20, lon=24.65):
 # --- EXECUTION ---
 
 # Parameters: Watch for people and boxes, reset timer to 10 minutes
-monitor = MovementMonitor(target_items=['person', 'dog', 'cat', 'car'], timeout_minutes=0.5)
+monitor = MovementMonitor(target_items=['person', 'dog', 'cat', 'car'], timeout_minutes=5)
 
 logging.info(f"Monitoring for: {monitor.target_items}")
 while True:
