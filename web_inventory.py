@@ -27,8 +27,6 @@ ORIGINAL_IMG_NEW = ORIGINAL_IMG+".new.jpg"
 ANNOTATED_IMG = os.path.join(RAM_DISK, "annotated.jpg")
 ANNOTATED_IMG_NEW = ANNOTATED_IMG+".new.jpg"
 
-print (ANNOTATED_IMG_NEW)
-
 sleeptime = float(os.getenv("SLEEP_TIME"))
 
 class LiveCamera:
