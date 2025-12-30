@@ -54,7 +54,7 @@ class MovementMonitor:
             response = requests.get(PIC_API_URL, timeout=5)
             data = response.json()
             current_entities = data.get('entities', [])
-            logging.info(current_entities)
+            logging.debug(current_entities)
 
             movement_occurred = False
 
@@ -115,7 +115,7 @@ while True:
     mins, secs = divmod(int(remaining), 60)
 
     if remaining > 0:
-        logging.info(f"[{mins:02d}:{secs:02d}] Status: OK | Items: {counts}")  #, end="\r"
+        logging.debug(f"[{mins:02d}:{secs:02d}] Status: OK | Items: {counts}")  #, end="\r"
     else:
         logging.debug(f"---------[00:00] ALERT: No movement detected----------")
         requests.get(LAMP_API_URL_OFF, timeout=5)
