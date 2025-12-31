@@ -102,7 +102,7 @@ def processing_worker():
             os.rename(ORIGINAL_IMG_NEW, ORIGINAL_IMG)
             logging.debug("Kuvat kirjoitueltu")
 
-        time.sleep(sleeptime)
+#        time.sleep(sleeptime)
         
         
 @app.route('/')
