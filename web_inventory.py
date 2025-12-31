@@ -11,6 +11,11 @@ from flask import Flask, send_file, jsonify, render_template, request
 from ultralytics import YOLO
 from collections import Counter
 from dotenv import load_dotenv
+
+logger = logging.getLogger(__name__)
+#logging.basicConfig(filename='movdet.log', encoding='utf-8', level=logging.DEBUG)
+logging.basicConfig(encoding='utf-8', level=logging.DEBUG,format='%(asctime)s %(message)s')
+
 load_dotenv()
 
 USER = os.getenv("TP_USER")
@@ -62,9 +67,12 @@ log.setLevel(logging.ERROR)
 def processing_worker():
     global inventory_data
     while True:
+        logging.debug("Alkaa")
         frame = cam.get_frame()
+        logging.debug("Kuva haettu")
         if frame is not None:
             results = model(frame, verbose=False)[0]
+            logging.debug("Kuva prosessoitu")
 
             # Create a list of detections with coordinates
             current_detections = []
@@ -86,11 +94,14 @@ def processing_worker():
                 "counts": dict(Counter([d['label'] for d in current_detections])),
                 "entities": current_detections
             }
+            logging.debug("Laskut laskettu")
 
             cv2.imwrite(ANNOTATED_IMG_NEW, results.plot())
             cv2.imwrite(ORIGINAL_IMG_NEW, frame)
             os.rename(ANNOTATED_IMG_NEW, ANNOTATED_IMG)
             os.rename(ORIGINAL_IMG_NEW, ORIGINAL_IMG)
+            logging.debug("Kuvat kirjoitueltu")
+
         time.sleep(sleeptime)
         
         
