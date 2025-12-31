@@ -28,7 +28,7 @@ LAMP_API_URL_OFF = f"http://{LAMP_S_IP}:{LAMP_S_PORT}/off"
 
 sleeptime = float(os.getenv("SLEEP_TIME"))
 
-MOVE_THRESHOLD = 40        # Sensitivity: lower is more sensitive
+MOVE_THRESHOLD = 10       # Sensitivity: lower is more sensitive
 
 
 class MovementMonitor:
