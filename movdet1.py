@@ -12,10 +12,12 @@ import logging
 from dotenv import load_dotenv
 load_dotenv()
 
+debug_level = os.getenv('DEBUG_LEVEL_MOVDET', 'INFO')
+
 
 logger = logging.getLogger(__name__)
 #logging.basicConfig(filename='movdet.log', encoding='utf-8', level=logging.DEBUG)
-logging.basicConfig(encoding='utf-8', level=logging.INFO,format='%(asctime)s %(message)s')
+logging.basicConfig(encoding='utf-8', level=debug_level,format='%(asctime)s %(message)s')
 
 PIC_IP = os.getenv("PIC_SERVER_IP")
 PIC_PORT = os.getenv("PIC_SERVER_PORT")

@@ -12,9 +12,11 @@ from ultralytics import YOLO
 from collections import Counter
 from dotenv import load_dotenv
 
+debug_level = os.getenv('DEBUG_LEVEL_WEB_INV', 'INFO')
+
 logger = logging.getLogger(__name__)
 #logging.basicConfig(filename='movdet.log', encoding='utf-8', level=logging.DEBUG)
-logging.basicConfig(encoding='utf-8', level=logging.DEBUG,format='%(asctime)s %(message)s')
+logging.basicConfig(encoding='utf-8', level=debug_level,format='%(asctime)s %(message)s')
 
 load_dotenv()
 
