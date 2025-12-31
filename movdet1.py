@@ -73,7 +73,7 @@ class MovementMonitor:
                                 self.last_move_time = time.time() # RESET TIMER
                                 logging.info(f"-> Detected movement of {current['label']}! Timer reset.")
                                 if is_nighttime():
-                                    requests.get(LAMP_API_URL_ADD)
+                                    requests.get(LAMP_API_URL_ADD, timeout=30)
 
 
             self.prev_entities = current_entities
@@ -118,7 +118,8 @@ while True:
         logging.debug(f"[{mins:02d}:{secs:02d}] Status: OK | Items: {counts}")  #, end="\r"
     else:
         logging.debug(f"---------[00:00] ALERT: No movement detected----------")
-        requests.get(LAMP_API_URL_OFF, timeout=5)
+        requests.get(LAMP_API_URL_OFF, timeout=30)
+        logging.info("Valo pois")
 
 
     time.sleep(sleeptime)
