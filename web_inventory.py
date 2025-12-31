@@ -11,14 +11,16 @@ from flask import Flask, send_file, jsonify, render_template, request
 from ultralytics import YOLO
 from collections import Counter
 from dotenv import load_dotenv
+load_dotenv()
 
-debug_level = os.getenv('DEBUG_LEVEL_WEB_INV', 'INFO')
+debug_level = os.getenv('DEBUG_LEVEL_WEB_INV', "INFO")
+print(debug_level)
 
 logger = logging.getLogger(__name__)
 #logging.basicConfig(filename='movdet.log', encoding='utf-8', level=logging.DEBUG)
 logging.basicConfig(encoding='utf-8', level=debug_level,format='%(asctime)s %(message)s')
 
-load_dotenv()
+
 
 USER = os.getenv("TP_USER")
 PASS = os.getenv("TP_PASS")
