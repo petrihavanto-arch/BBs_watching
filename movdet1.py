@@ -30,6 +30,7 @@ sleeptime = float(os.getenv("SLEEP_TIME"))
 
 MOVE_THRESHOLD = 10       # Sensitivity: lower is more sensitive
 
+valo_paalla = False
 
 class MovementMonitor:
     def __init__(self, target_items, timeout_minutes):
@@ -74,6 +75,7 @@ class MovementMonitor:
                                 logging.info(f"-> Detected movement of {current['label']}! Timer reset.")
                                 if is_nighttime():
                                     requests.get(LAMP_API_URL_ADD, timeout=30)
+                                    valo_paalla = True
 
 
             self.prev_entities = current_entities
@@ -117,9 +119,11 @@ while True:
     if remaining > 0:
         logging.debug(f"[{mins:02d}:{secs:02d}] Status: OK | Items: {counts}")  #, end="\r"
     else:
-        logging.debug(f"---------[00:00] ALERT: No movement detected----------")
-        requests.get(LAMP_API_URL_OFF, timeout=30)
-        logging.info("Valo pois")
+        if valo_paalla:
+            logging.debug(f"---------[00:00] ALERT: No movement detected----------")
+            requests.get(LAMP_API_URL_OFF, timeout=30)
+            logging.info("Valo pois")
+            valo_paalla = False
 
 
     time.sleep(sleeptime)
