@@ -1,7 +1,7 @@
 #! /usr/bin/env python3
 
-import requests
 import time
+import requests
 import math
 import os
 from pathlib import Path
@@ -92,6 +92,7 @@ class MovementMonitor:
         return remaining
 
     def check_movement(self):
+        global valo_paalla
         try:
             response = requests.get(PIC_API_URL, timeout=5)
             data = response.json()
@@ -116,9 +117,9 @@ class MovementMonitor:
                                 logging.info(f"-> Detected movement of {current['label']}! Timer reset.")
                                 if not valo_paalla:
                                     self._tallenna_havaittu()
-                                if is_nighttime():
-                                    requests.get(LAMP_API_URL_ADD, timeout=30)
                                     valo_paalla = True
+                                    if is_nighttime():
+                                        requests.get(LAMP_API_URL_ADD, timeout=30)
 
 
             self.prev_entities = current_entities
