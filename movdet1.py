@@ -74,6 +74,8 @@ class MovementMonitor:
 
 
     def _tallenna_havaittu(self):
+        global RAM_DISK
+
         savepath = os.path.join(RAM_DISK, f'{datetime.now().strftime("%Y%m%d_%H%M%S")}_downloaded_detection.jpg')
         logging.debug(f'Savepath: {savepath}')
         response = requests.get(PIC_API_ANNOTATED_URL, timeout=30)
