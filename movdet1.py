@@ -48,7 +48,7 @@ class MovementMonitor:
         logging.info("Starting")
         logging.info(f"Pic API:{PIC_API_URL}")
 
-    def _cleanup_ramdisk(directory_path, keep_count=10):
+    def _cleanup_ramdisk(self, directory_path, keep_count=10):
         # 1. Path object for the directory
         logging.debug(f'Siivotaan: {directory_path}')
         path = Path(directory_path)
