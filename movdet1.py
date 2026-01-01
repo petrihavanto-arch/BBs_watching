@@ -18,7 +18,7 @@ debug_level = os.getenv('DEBUG_LEVEL_MOVDET', 'INFO')
 
 logger = logging.getLogger(__name__)
 #logging.basicConfig(filename='movdet.log', encoding='utf-8', level=logging.DEBUG)
-logging.basicConfig(encoding='utf-8', level=debug_level,format='%(asctime)s %(funcName)s %(message)s')
+logging.basicConfig(encoding='utf-8', level=debug_level,format='%(asctime)s %(funcName)s %(lineno)d %(message)s')
 
 PIC_IP = os.getenv("PIC_SERVER_IP")
 PIC_PORT = os.getenv("PIC_SERVER_PORT")
@@ -50,7 +50,7 @@ class MovementMonitor:
 
     def _cleanup_ramdisk(directory_path, keep_count=10):
         # 1. Path object for the directory
-        logging.debug(directory_path)
+        logging.debug(f'Siivotaan: {directory_path}')
         path = Path(directory_path)
 
         # 2. Get all .jpg and .jpeg files
@@ -75,7 +75,7 @@ class MovementMonitor:
 
     def _tallenna_havaittu(self):
         savepath = os.path.join(RAM_DISK, f'{datetime.now().strftime("%Y%m%d_%H%M%S")}_downloaded_detection.jpg')
-        logging.debug(savepath)
+        logging.debug(f'Savepath: {savepath}')
         response = requests.get(PIC_API_ANNOTATED_URL, timeout=30)
         if response.headers.get('Content-Type') == 'image/jpeg':
             with open(savepath, "wb") as f:
