@@ -4,6 +4,7 @@ import requests
 import time
 import math
 import os
+from pathlib import Path
 
 from suntime import Sun
 from datetime import datetime, timezone
@@ -22,11 +23,15 @@ logging.basicConfig(encoding='utf-8', level=debug_level,format='%(asctime)s %(me
 PIC_IP = os.getenv("PIC_SERVER_IP")
 PIC_PORT = os.getenv("PIC_SERVER_PORT")
 PIC_API_URL = f"http://{PIC_IP}:{PIC_PORT}/api/inventory"
+PIC_API_ANNOTATED_URL = f"http://{PIC_IP}:{PIC_PORT}/image/annotated"
+
 
 LAMP_S_IP=os.getenv("LAMP_SERVER_IP")
 LAMP_S_PORT=os.getenv("LAMP_SERVER_PORT")
 LAMP_API_URL_ADD = f"http://{LAMP_S_IP}:{LAMP_S_PORT}/add"
 LAMP_API_URL_OFF = f"http://{LAMP_S_IP}:{LAMP_S_PORT}/off"
+
+RAM_DISK = os.getenv("RAM_DISK")
 
 sleeptime = float(os.getenv("SLEEP_TIME"))
 
@@ -42,6 +47,38 @@ class MovementMonitor:
         self.last_move_time = time.time()  # Initialize with current time
         logging.info("Starting")
         logging.info(f"Pic API:{PIC_API_URL}")
+
+    def _cleanup_ramdisk(directory_path, keep_count=10):
+        # 1. Path object for the directory
+        path = Path(directory_path)
+
+        # 2. Get all .jpg and .jpeg files
+        # Using rglob if you want subdirectories, or glob for just the folder
+        files = list(path.glob('*.jp*g'))
+
+        # 3. Sort files by modification time (newest first)
+        # os.path.getmtime returns a timestamp; we sort descending
+        files.sort(key=os.path.getmtime, reverse=True)
+
+        # 4. Identify files to delete (everything after index 9)
+        to_delete = files[keep_count:]
+
+        # 5. Remove the files
+        for file in to_delete:
+            try:
+                file.unlink()
+                print(f"Deleted: {file.name}")
+            except Exception as e:
+                print(f"Error deleting {file.name}: {e}")
+
+
+    def _tallenna_havaittu(self):
+        response = requests.get(PIC_API_ANNOTATED_URL, timeout=30)
+        if response.headers.get('Content-Type') == 'image/jpeg':
+            savepath = os.path.join(RAM_DISK,f'{datetime.now().strftime("%Y%m%d_%H%M%S")}_downloaded_detection.jpg')
+            with open(savepath, "wb") as f:
+                f.write(response.content)
+        self._cleanup_ramdisk(RAM_DISK)
 
     def calculate_distance(self, p1, p2):
         return math.sqrt((p1[0] - p2[0])**2 + (p1[1] - p2[1])**2)
@@ -75,6 +112,8 @@ class MovementMonitor:
                                 movement_occurred = True
                                 self.last_move_time = time.time() # RESET TIMER
                                 logging.info(f"-> Detected movement of {current['label']}! Timer reset.")
+                                if not valo_paalla:
+                                    self._tallenna_havaittu()
                                 if is_nighttime():
                                     requests.get(LAMP_API_URL_ADD, timeout=30)
                                     valo_paalla = True

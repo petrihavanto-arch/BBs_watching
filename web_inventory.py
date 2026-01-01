@@ -14,7 +14,6 @@ from dotenv import load_dotenv
 load_dotenv()
 
 debug_level = os.getenv('DEBUG_LEVEL_WEB_INV', "INFO")
-print(debug_level)
 
 logger = logging.getLogger(__name__)
 #logging.basicConfig(filename='movdet.log', encoding='utf-8', level=logging.DEBUG)
