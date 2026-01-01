@@ -48,7 +48,7 @@ class MovementMonitor:
         logging.info("Starting")
         logging.info(f"Pic API:{PIC_API_URL}")
 
-    def _cleanup_ramdisk(self, directory_path, keep_count=10):
+    def _cleanup_ramdisk(self, directory_path: str, keep_count: object = 10) -> None:
         # 1. Path object for the directory
         logging.debug(f'Siivotaan: {directory_path}')
         path = Path(directory_path)
@@ -90,8 +90,8 @@ class MovementMonitor:
     def get_remaining_time(self):
         """Calculates how many seconds are left until the 10min timer hits zero."""
         elapsed = time.time() - self.last_move_time
-        remaining = max(0, self.timeout_seconds - elapsed)
-        return remaining
+        remt = max(0, self.timeout_seconds - elapsed)
+        return remt
 
     def check_movement(self):
         global valo_paalla
@@ -128,6 +128,7 @@ class MovementMonitor:
             return movement_occurred, data.get('counts', {})
 
         except Exception as e:
+            logging.debug(f'error: {str(e)}')
             return False, {"error": str(e)}
 
 

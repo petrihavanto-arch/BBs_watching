@@ -1,0 +1,678 @@
+2026-01-01 13:51:48,144 __init__ 48 Starting
+2026-01-01 13:51:48,144 __init__ 49 Pic API:http://192.168.100.123:5000/api/inventory
+2026-01-01 13:51:48,144 <module> 159 Monitoring for: ['person', 'dog', 'cat', 'car']
+2026-01-01 13:51:48,146 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:48,166 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:51:48,175 check_movement 102 [{'center': [101.2874698638916, 141.75109243392944], 'label': 'car'}]
+2026-01-01 13:51:48,175 <module> 167 [04:59] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:48,677 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:48,709 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:48,713 check_movement 102 [{'center': [101.27744483947754, 141.38140106201172], 'label': 'car'}]
+2026-01-01 13:51:48,713 <module> 167 [04:59] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:49,215 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:49,240 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:49,249 check_movement 102 [{'center': [101.27744483947754, 141.38140106201172], 'label': 'car'}]
+2026-01-01 13:51:49,249 <module> 167 [04:58] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:49,752 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:49,778 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:49,786 check_movement 102 [{'center': [101.13691139221191, 141.10097074508667], 'label': 'car'}]
+2026-01-01 13:51:49,787 <module> 167 [04:58] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:50,289 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:50,306 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:50,311 check_movement 102 [{'center': [101.13691139221191, 141.10097074508667], 'label': 'car'}]
+2026-01-01 13:51:50,311 <module> 167 [04:57] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:50,813 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:50,923 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:51,055 check_movement 102 [{'center': [101.13691139221191, 141.10097074508667], 'label': 'car'}]
+2026-01-01 13:51:51,055 <module> 167 [04:57] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:51,557 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:51,583 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:51,587 check_movement 102 [{'center': [101.11114501953125, 141.55523252487183], 'label': 'car'}]
+2026-01-01 13:51:51,587 <module> 167 [04:56] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:52,089 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:52,228 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:52,229 check_movement 102 [{'center': [101.11114501953125, 141.55523252487183], 'label': 'car'}]
+2026-01-01 13:51:52,229 <module> 167 [04:55] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:52,732 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:52,762 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:52,766 check_movement 102 [{'center': [100.90611171722412, 141.14541244506836], 'label': 'car'}]
+2026-01-01 13:51:52,767 <module> 167 [04:55] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:53,268 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:53,286 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:53,295 check_movement 102 [{'center': [100.90611171722412, 141.14541244506836], 'label': 'car'}]
+2026-01-01 13:51:53,295 <module> 167 [04:54] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:53,800 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:53,830 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:51:53,836 check_movement 102 [{'center': [100.69408893585205, 141.9400634765625], 'label': 'car'}]
+2026-01-01 13:51:53,837 <module> 167 [04:54] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:54,338 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:54,368 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:51:54,372 check_movement 102 [{'center': [100.69408893585205, 141.9400634765625], 'label': 'car'}]
+2026-01-01 13:51:54,372 <module> 167 [04:53] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:54,875 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:54,895 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:51:54,900 check_movement 102 [{'center': [100.69408893585205, 141.9400634765625], 'label': 'car'}]
+2026-01-01 13:51:54,900 <module> 167 [04:53] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:55,405 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:55,584 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:55,589 check_movement 102 [{'center': [100.74738216400146, 141.16298818588257], 'label': 'car'}]
+2026-01-01 13:51:55,590 <module> 167 [04:52] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:56,092 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:56,138 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:56,148 check_movement 102 [{'center': [100.74738216400146, 141.16298818588257], 'label': 'car'}]
+2026-01-01 13:51:56,148 <module> 167 [04:51] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:56,650 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:56,666 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:51:56,671 check_movement 102 [{'center': [100.96370124816895, 142.5436134338379], 'label': 'car'}]
+2026-01-01 13:51:56,671 <module> 167 [04:51] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:57,173 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:57,192 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:51:57,198 check_movement 102 [{'center': [100.96370124816895, 142.5436134338379], 'label': 'car'}]
+2026-01-01 13:51:57,198 <module> 167 [04:50] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:57,700 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:57,753 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:57,760 check_movement 102 [{'center': [101.61337375640869, 141.52546548843384], 'label': 'car'}]
+2026-01-01 13:51:57,760 <module> 167 [04:50] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:58,262 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:58,281 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:58,288 check_movement 102 [{'center': [101.61337375640869, 141.52546548843384], 'label': 'car'}]
+2026-01-01 13:51:58,289 <module> 167 [04:49] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:58,792 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:58,821 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:58,828 check_movement 102 [{'center': [101.61337375640869, 141.52546548843384], 'label': 'car'}]
+2026-01-01 13:51:58,828 <module> 167 [04:49] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:59,330 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:59,350 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:59,355 check_movement 102 [{'center': [100.56846332550049, 142.18028593063354], 'label': 'car'}]
+2026-01-01 13:51:59,355 <module> 167 [04:48] Status: OK | Items: {'car': 1}
+2026-01-01 13:51:59,857 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:51:59,874 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:51:59,878 check_movement 102 [{'center': [100.56846332550049, 142.18028593063354], 'label': 'car'}]
+2026-01-01 13:51:59,878 <module> 167 [04:48] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:00,380 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:00,396 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:00,401 check_movement 102 [{'center': [100.7671127319336, 141.42829847335815], 'label': 'car'}]
+2026-01-01 13:52:00,401 <module> 167 [04:47] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:00,903 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:00,940 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:01,073 check_movement 102 [{'center': [100.7671127319336, 141.42829847335815], 'label': 'car'}]
+2026-01-01 13:52:01,074 <module> 167 [04:47] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:01,575 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:01,618 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:01,623 check_movement 102 [{'center': [100.7671127319336, 141.42829847335815], 'label': 'car'}]
+2026-01-01 13:52:01,624 <module> 167 [04:46] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:02,124 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:02,148 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:02,152 check_movement 102 [{'center': [101.32058715820312, 141.97484636306763], 'label': 'car'}]
+2026-01-01 13:52:02,152 <module> 167 [04:45] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:02,653 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:02,670 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:02,677 check_movement 102 [{'center': [101.32058715820312, 141.97484636306763], 'label': 'car'}]
+2026-01-01 13:52:02,677 <module> 167 [04:45] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:03,178 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:03,198 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:03,209 check_movement 102 [{'center': [100.99635982513428, 141.8834252357483], 'label': 'car'}]
+2026-01-01 13:52:03,209 <module> 167 [04:44] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:03,710 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:03,737 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:03,748 check_movement 102 [{'center': [100.99635982513428, 141.8834252357483], 'label': 'car'}]
+2026-01-01 13:52:03,748 <module> 167 [04:44] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:04,251 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:04,265 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:04,269 check_movement 102 [{'center': [100.99635982513428, 141.8834252357483], 'label': 'car'}]
+2026-01-01 13:52:04,270 <module> 167 [04:43] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:04,772 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:04,787 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:04,791 check_movement 102 [{'center': [101.29251861572266, 142.93641662597656], 'label': 'car'}]
+2026-01-01 13:52:04,792 <module> 167 [04:43] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:05,293 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:05,315 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:05,319 check_movement 102 [{'center': [101.29251861572266, 142.93641662597656], 'label': 'car'}]
+2026-01-01 13:52:05,319 <module> 167 [04:42] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:05,820 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:05,843 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:05,854 check_movement 102 [{'center': [101.27021408081055, 142.55182647705078], 'label': 'car'}]
+2026-01-01 13:52:05,854 <module> 167 [04:42] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:06,356 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:06,375 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:06,379 check_movement 102 [{'center': [101.27021408081055, 142.55182647705078], 'label': 'car'}]
+2026-01-01 13:52:06,380 <module> 167 [04:41] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:06,882 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:06,902 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:06,908 check_movement 102 [{'center': [101.27021408081055, 142.55182647705078], 'label': 'car'}]
+2026-01-01 13:52:06,908 <module> 167 [04:41] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:07,410 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:07,615 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:07,621 check_movement 102 [{'center': [101.2149133682251, 141.22754096984863], 'label': 'car'}]
+2026-01-01 13:52:07,621 <module> 167 [04:40] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:08,123 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:08,140 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:08,146 check_movement 102 [{'center': [101.2149133682251, 141.22754096984863], 'label': 'car'}]
+2026-01-01 13:52:08,146 <module> 167 [04:39] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:08,647 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:08,677 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:08,683 check_movement 102 [{'center': [101.10972023010254, 142.24171829223633], 'label': 'car'}]
+2026-01-01 13:52:08,684 <module> 167 [04:39] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:09,186 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:09,203 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:09,207 check_movement 102 [{'center': [101.10972023010254, 142.24171829223633], 'label': 'car'}]
+2026-01-01 13:52:09,208 <module> 167 [04:38] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:09,710 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:09,726 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:09,740 check_movement 102 [{'center': [101.16968154907227, 141.64732217788696], 'label': 'car'}]
+2026-01-01 13:52:09,740 <module> 167 [04:38] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:10,243 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:10,258 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:10,267 check_movement 102 [{'center': [101.16968154907227, 141.64732217788696], 'label': 'car'}]
+2026-01-01 13:52:10,267 <module> 167 [04:37] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:10,769 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:10,795 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:10,799 check_movement 102 [{'center': [101.16968154907227, 141.64732217788696], 'label': 'car'}]
+2026-01-01 13:52:10,799 <module> 167 [04:37] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:11,301 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:11,341 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:11,352 check_movement 102 [{'center': [101.40502738952637, 141.17815351486206], 'label': 'car'}]
+2026-01-01 13:52:11,352 <module> 167 [04:36] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:11,854 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:11,879 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:11,883 check_movement 102 [{'center': [101.40502738952637, 141.17815351486206], 'label': 'car'}]
+2026-01-01 13:52:11,884 <module> 167 [04:36] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:12,385 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:12,402 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:12,406 check_movement 102 [{'center': [101.45391654968262, 141.87518882751465], 'label': 'car'}]
+2026-01-01 13:52:12,407 <module> 167 [04:35] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:12,909 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:12,925 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:12,941 check_movement 102 [{'center': [101.45391654968262, 141.87518882751465], 'label': 'car'}]
+2026-01-01 13:52:12,941 <module> 167 [04:35] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:13,442 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:13,662 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:13,666 check_movement 102 [{'center': [101.45391654968262, 141.87518882751465], 'label': 'car'}]
+2026-01-01 13:52:13,666 <module> 167 [04:34] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:14,168 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:14,184 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:14,189 check_movement 102 [{'center': [100.52409267425537, 141.95735931396484], 'label': 'car'}]
+2026-01-01 13:52:14,189 <module> 167 [04:33] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:14,691 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:14,713 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:14,717 check_movement 102 [{'center': [100.52409267425537, 141.95735931396484], 'label': 'car'}]
+2026-01-01 13:52:14,717 <module> 167 [04:33] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:15,220 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:15,238 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:15,242 check_movement 102 [{'center': [100.81628036499023, 142.66150283813477], 'label': 'car'}]
+2026-01-01 13:52:15,242 <module> 167 [04:32] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:15,744 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:15,764 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:15,768 check_movement 102 [{'center': [100.81628036499023, 142.66150283813477], 'label': 'car'}]
+2026-01-01 13:52:15,768 <module> 167 [04:32] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:16,270 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:16,288 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:16,293 check_movement 102 [{'center': [100.81628036499023, 142.66150283813477], 'label': 'car'}]
+2026-01-01 13:52:16,293 <module> 167 [04:31] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:16,795 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:16,848 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:16,852 check_movement 102 [{'center': [101.24604797363281, 142.07780265808105], 'label': 'car'}]
+2026-01-01 13:52:16,852 <module> 167 [04:31] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:17,354 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:17,510 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:17,515 check_movement 102 [{'center': [101.24604797363281, 142.07780265808105], 'label': 'car'}]
+2026-01-01 13:52:17,515 <module> 167 [04:30] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:18,017 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:18,033 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:18,037 check_movement 102 [{'center': [100.72997093200684, 140.95652961730957], 'label': 'car'}]
+2026-01-01 13:52:18,038 <module> 167 [04:30] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:18,540 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:18,566 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:18,574 check_movement 102 [{'center': [100.72997093200684, 140.95652961730957], 'label': 'car'}]
+2026-01-01 13:52:18,574 <module> 167 [04:29] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:19,075 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:19,100 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:19,106 check_movement 102 [{'center': [100.72997093200684, 140.95652961730957], 'label': 'car'}]
+2026-01-01 13:52:19,106 <module> 167 [04:29] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:19,608 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:19,661 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:19,665 check_movement 102 [{'center': [101.34046745300293, 142.67430305480957], 'label': 'car'}]
+2026-01-01 13:52:19,666 <module> 167 [04:28] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:20,168 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:20,184 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:20,189 check_movement 102 [{'center': [101.34046745300293, 142.67430305480957], 'label': 'car'}]
+2026-01-01 13:52:20,189 <module> 167 [04:27] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:20,691 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:20,754 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:20,894 check_movement 102 [{'center': [101.35886478424072, 142.0602889060974], 'label': 'car'}]
+2026-01-01 13:52:20,895 <module> 167 [04:27] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:21,397 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:21,579 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:21,589 check_movement 102 [{'center': [101.35886478424072, 142.0602889060974], 'label': 'car'}]
+2026-01-01 13:52:21,589 <module> 167 [04:26] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:22,091 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:22,130 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:22,134 check_movement 102 [{'center': [101.1127872467041, 141.14657163619995], 'label': 'car'}]
+2026-01-01 13:52:22,134 <module> 167 [04:26] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:22,636 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:22,666 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:22,675 check_movement 102 [{'center': [101.1127872467041, 141.14657163619995], 'label': 'car'}]
+2026-01-01 13:52:22,675 <module> 167 [04:25] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:23,180 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:23,214 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:23,220 check_movement 102 [{'center': [100.78519058227539, 140.48169374465942], 'label': 'car'}]
+2026-01-01 13:52:23,220 <module> 167 [04:24] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:23,721 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:23,744 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:23,749 check_movement 102 [{'center': [100.78519058227539, 140.48169374465942], 'label': 'car'}]
+2026-01-01 13:52:23,749 <module> 167 [04:24] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:24,252 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:24,284 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:24,289 check_movement 102 [{'center': [100.78519058227539, 140.48169374465942], 'label': 'car'}]
+2026-01-01 13:52:24,289 <module> 167 [04:23] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:24,792 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:24,811 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:24,816 check_movement 102 [{'center': [100.90049743652344, 140.69456100463867], 'label': 'car'}]
+2026-01-01 13:52:24,816 <module> 167 [04:23] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:25,318 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:25,335 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:25,339 check_movement 102 [{'center': [100.90049743652344, 140.69456100463867], 'label': 'car'}]
+2026-01-01 13:52:25,340 <module> 167 [04:22] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:25,840 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:25,857 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:25,866 check_movement 102 [{'center': [100.90049743652344, 140.69456100463867], 'label': 'car'}]
+2026-01-01 13:52:25,866 <module> 167 [04:22] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:26,369 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:26,385 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:26,393 check_movement 102 [{'center': [100.9553108215332, 142.05612897872925], 'label': 'car'}]
+2026-01-01 13:52:26,393 <module> 167 [04:21] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:26,895 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:26,914 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:26,919 check_movement 102 [{'center': [100.9553108215332, 142.05612897872925], 'label': 'car'}]
+2026-01-01 13:52:26,919 <module> 167 [04:21] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:27,420 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:27,437 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 175
+2026-01-01 13:52:27,441 check_movement 102 [{'center': [613.7307243347168, 916.0997772216797], 'label': 'person'}, {'center': [100.55576515197754, 141.7667179107666], 'label': 'car'}]
+2026-01-01 13:52:27,442 <module> 167 [04:20] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:27,944 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:27,967 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 175
+2026-01-01 13:52:27,972 check_movement 102 [{'center': [613.7307243347168, 916.0997772216797], 'label': 'person'}, {'center': [100.55576515197754, 141.7667179107666], 'label': 'car'}]
+2026-01-01 13:52:27,973 <module> 167 [04:20] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:28,475 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:28,497 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 175
+2026-01-01 13:52:28,502 check_movement 102 [{'center': [613.7307243347168, 916.0997772216797], 'label': 'person'}, {'center': [100.55576515197754, 141.7667179107666], 'label': 'car'}]
+2026-01-01 13:52:28,502 <module> 167 [04:19] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:29,005 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:29,022 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 176
+2026-01-01 13:52:29,026 check_movement 102 [{'center': [1428.9183959960938, 761.0444946289062], 'label': 'person'}, {'center': [100.67054080963135, 141.7464632987976], 'label': 'car'}]
+2026-01-01 13:52:29,026 check_movement 119 -> Detected movement of person! Timer reset.
+2026-01-01 13:52:29,026 _tallenna_havaittu 80 Savepath: /mnt/ramdisk/20260101_135229_downloaded_detection.jpg
+2026-01-01 13:52:29,028 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:29,053 _make_request 544 http://192.168.100.123:5000 "GET /image/annotated HTTP/1.1" 200 1738990
+2026-01-01 13:52:29,667 _cleanup_ramdisk 53 Siivotaan: /mnt/ramdisk
+2026-01-01 13:52:29,668 <module> 167 [04:59] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:30,171 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:30,190 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 176
+2026-01-01 13:52:30,202 check_movement 102 [{'center': [1428.9183959960938, 761.0444946289062], 'label': 'person'}, {'center': [100.67054080963135, 141.7464632987976], 'label': 'car'}]
+2026-01-01 13:52:30,202 <module> 167 [04:58] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:30,704 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:30,821 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 177
+2026-01-01 13:52:30,825 check_movement 102 [{'center': [1670.7540893554688, 493.94913482666016], 'label': 'person'}, {'center': [100.7348747253418, 140.84018278121948], 'label': 'car'}]
+2026-01-01 13:52:30,826 check_movement 119 -> Detected movement of person! Timer reset.
+2026-01-01 13:52:30,826 <module> 167 [04:59] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:31,328 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:31,347 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 177
+2026-01-01 13:52:31,522 check_movement 102 [{'center': [1670.7540893554688, 493.94913482666016], 'label': 'person'}, {'center': [100.7348747253418, 140.84018278121948], 'label': 'car'}]
+2026-01-01 13:52:31,523 <module> 167 [04:59] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:32,024 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:32,176 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 175
+2026-01-01 13:52:32,179 check_movement 102 [{'center': [1853.93896484375, 333.03642654418945], 'label': 'person'}, {'center': [101.07238674163818, 142.8611559867859], 'label': 'car'}]
+2026-01-01 13:52:32,179 check_movement 119 -> Detected movement of person! Timer reset.
+2026-01-01 13:52:32,179 <module> 167 [04:59] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:32,681 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:32,703 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 175
+2026-01-01 13:52:32,708 check_movement 102 [{'center': [1853.93896484375, 333.03642654418945], 'label': 'person'}, {'center': [101.07238674163818, 142.8611559867859], 'label': 'car'}]
+2026-01-01 13:52:32,708 <module> 167 [04:59] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:33,211 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:33,231 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 177
+2026-01-01 13:52:33,238 check_movement 102 [{'center': [1968.9216918945312, 314.91683197021484], 'label': 'person'}, {'center': [101.14002323150635, 142.9198317527771], 'label': 'car'}]
+2026-01-01 13:52:33,238 check_movement 119 -> Detected movement of person! Timer reset.
+2026-01-01 13:52:33,238 <module> 167 [04:59] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:33,740 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:33,764 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 177
+2026-01-01 13:52:33,769 check_movement 102 [{'center': [1968.9216918945312, 314.91683197021484], 'label': 'person'}, {'center': [101.14002323150635, 142.9198317527771], 'label': 'car'}]
+2026-01-01 13:52:33,770 <module> 167 [04:59] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:34,271 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:34,288 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 177
+2026-01-01 13:52:34,292 check_movement 102 [{'center': [1968.9216918945312, 314.91683197021484], 'label': 'person'}, {'center': [101.14002323150635, 142.9198317527771], 'label': 'car'}]
+2026-01-01 13:52:34,292 <module> 167 [04:58] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:34,793 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:34,810 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 260
+2026-01-01 13:52:34,814 check_movement 102 [{'center': [1943.4067993164062, 498.90686798095703], 'label': 'person'}, {'center': [1971.5023193359375, 225.23902320861816], 'label': 'backpack'}, {'center': [100.93826484680176, 143.2169919013977], 'label': 'car'}]
+2026-01-01 13:52:34,814 check_movement 119 -> Detected movement of person! Timer reset.
+2026-01-01 13:52:34,814 <module> 167 [04:59] Status: OK | Items: {'backpack': 1, 'car': 1, 'person': 1}
+2026-01-01 13:52:35,316 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:35,330 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 260
+2026-01-01 13:52:35,336 check_movement 102 [{'center': [1943.4067993164062, 498.90686798095703], 'label': 'person'}, {'center': [1971.5023193359375, 225.23902320861816], 'label': 'backpack'}, {'center': [100.93826484680176, 143.2169919013977], 'label': 'car'}]
+2026-01-01 13:52:35,336 <module> 167 [04:59] Status: OK | Items: {'backpack': 1, 'car': 1, 'person': 1}
+2026-01-01 13:52:35,837 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:35,855 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 260
+2026-01-01 13:52:35,863 check_movement 102 [{'center': [1943.4067993164062, 498.90686798095703], 'label': 'person'}, {'center': [1971.5023193359375, 225.23902320861816], 'label': 'backpack'}, {'center': [100.93826484680176, 143.2169919013977], 'label': 'car'}]
+2026-01-01 13:52:35,863 <module> 167 [04:58] Status: OK | Items: {'backpack': 1, 'car': 1, 'person': 1}
+2026-01-01 13:52:36,364 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:36,381 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 177
+2026-01-01 13:52:36,385 check_movement 102 [{'center': [1393.5452270507812, 715.8679122924805], 'label': 'person'}, {'center': [101.40163326263428, 143.54725217819214], 'label': 'car'}]
+2026-01-01 13:52:36,385 check_movement 119 -> Detected movement of person! Timer reset.
+2026-01-01 13:52:36,385 <module> 167 [04:59] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:36,887 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:36,908 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 177
+2026-01-01 13:52:36,915 check_movement 102 [{'center': [1393.5452270507812, 715.8679122924805], 'label': 'person'}, {'center': [101.40163326263428, 143.54725217819214], 'label': 'car'}]
+2026-01-01 13:52:36,916 <module> 167 [04:59] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:37,417 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:37,549 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 175
+2026-01-01 13:52:37,553 check_movement 102 [{'center': [496.3780403137207, 940.6699829101562], 'label': 'person'}, {'center': [101.2364387512207, 144.28269338607788], 'label': 'car'}]
+2026-01-01 13:52:37,553 check_movement 119 -> Detected movement of person! Timer reset.
+2026-01-01 13:52:37,553 <module> 167 [04:59] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:38,054 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:38,079 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 175
+2026-01-01 13:52:38,084 check_movement 102 [{'center': [496.3780403137207, 940.6699829101562], 'label': 'person'}, {'center': [101.2364387512207, 144.28269338607788], 'label': 'car'}]
+2026-01-01 13:52:38,084 <module> 167 [04:59] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:38,586 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:38,604 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 175
+2026-01-01 13:52:38,609 check_movement 102 [{'center': [496.3780403137207, 940.6699829101562], 'label': 'person'}, {'center': [101.2364387512207, 144.28269338607788], 'label': 'car'}]
+2026-01-01 13:52:38,609 <module> 167 [04:58] Status: OK | Items: {'car': 1, 'person': 1}
+2026-01-01 13:52:39,110 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:39,125 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 97
+2026-01-01 13:52:39,132 check_movement 102 [{'center': [101.47636127471924, 141.492525100708], 'label': 'car'}]
+2026-01-01 13:52:39,132 <module> 167 [04:58] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:39,634 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:39,649 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 97
+2026-01-01 13:52:39,657 check_movement 102 [{'center': [101.47636127471924, 141.492525100708], 'label': 'car'}]
+2026-01-01 13:52:39,657 <module> 167 [04:57] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:40,158 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:40,178 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:40,182 check_movement 102 [{'center': [101.0741777420044, 140.76861572265625], 'label': 'car'}]
+2026-01-01 13:52:40,183 <module> 167 [04:57] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:40,685 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:40,718 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:40,723 check_movement 102 [{'center': [101.0741777420044, 140.76861572265625], 'label': 'car'}]
+2026-01-01 13:52:40,723 <module> 167 [04:56] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:41,225 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:41,244 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:41,248 check_movement 102 [{'center': [101.0741777420044, 140.76861572265625], 'label': 'car'}]
+2026-01-01 13:52:41,249 <module> 167 [04:56] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:41,750 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:41,912 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:41,913 check_movement 102 [{'center': [101.24371337890625, 142.45515871047974], 'label': 'car'}]
+2026-01-01 13:52:41,913 <module> 167 [04:55] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:42,414 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:42,441 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:42,446 check_movement 102 [{'center': [101.24371337890625, 142.45515871047974], 'label': 'car'}]
+2026-01-01 13:52:42,446 <module> 167 [04:55] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:42,948 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:42,971 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:42,977 check_movement 102 [{'center': [101.61596298217773, 141.71507263183594], 'label': 'car'}]
+2026-01-01 13:52:42,977 <module> 167 [04:54] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:43,480 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:43,549 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:43,553 check_movement 102 [{'center': [101.61596298217773, 141.71507263183594], 'label': 'car'}]
+2026-01-01 13:52:43,554 <module> 167 [04:53] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:44,056 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:44,080 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:44,084 check_movement 102 [{'center': [101.61596298217773, 141.71507263183594], 'label': 'car'}]
+2026-01-01 13:52:44,084 <module> 167 [04:53] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:44,586 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:44,605 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:44,609 check_movement 102 [{'center': [101.78153038024902, 139.48862981796265], 'label': 'car'}]
+2026-01-01 13:52:44,609 <module> 167 [04:52] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:45,111 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:45,130 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:45,134 check_movement 102 [{'center': [101.78153038024902, 139.48862981796265], 'label': 'car'}]
+2026-01-01 13:52:45,134 <module> 167 [04:52] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:45,637 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:45,654 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:45,658 check_movement 102 [{'center': [101.37787246704102, 141.67009687423706], 'label': 'car'}]
+2026-01-01 13:52:45,659 <module> 167 [04:51] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:46,161 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:46,177 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:46,189 check_movement 102 [{'center': [101.37787246704102, 141.67009687423706], 'label': 'car'}]
+2026-01-01 13:52:46,189 <module> 167 [04:51] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:46,691 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:46,708 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:46,712 check_movement 102 [{'center': [101.37787246704102, 141.67009687423706], 'label': 'car'}]
+2026-01-01 13:52:46,712 <module> 167 [04:50] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:47,214 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:47,246 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:47,250 check_movement 102 [{'center': [101.55730819702148, 141.89735555648804], 'label': 'car'}]
+2026-01-01 13:52:47,250 <module> 167 [04:50] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:47,751 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:47,766 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:47,770 check_movement 102 [{'center': [101.55730819702148, 141.89735555648804], 'label': 'car'}]
+2026-01-01 13:52:47,770 <module> 167 [04:49] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:48,271 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:48,291 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 97
+2026-01-01 13:52:48,297 check_movement 102 [{'center': [101.2463788986206, 142.2880344390869], 'label': 'car'}]
+2026-01-01 13:52:48,297 <module> 167 [04:49] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:48,799 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:48,815 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 97
+2026-01-01 13:52:48,820 check_movement 102 [{'center': [101.2463788986206, 142.2880344390869], 'label': 'car'}]
+2026-01-01 13:52:48,820 <module> 167 [04:48] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:49,322 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:49,337 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 97
+2026-01-01 13:52:49,341 check_movement 102 [{'center': [101.2463788986206, 142.2880344390869], 'label': 'car'}]
+2026-01-01 13:52:49,342 <module> 167 [04:48] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:49,844 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:49,864 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:49,869 check_movement 102 [{'center': [101.58329391479492, 142.38071489334106], 'label': 'car'}]
+2026-01-01 13:52:49,869 <module> 167 [04:47] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:50,372 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:50,388 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:50,399 check_movement 102 [{'center': [101.58329391479492, 142.38071489334106], 'label': 'car'}]
+2026-01-01 13:52:50,399 <module> 167 [04:47] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:50,901 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:51,109 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:51,110 check_movement 102 [{'center': [101.40481948852539, 141.9721646308899], 'label': 'car'}]
+2026-01-01 13:52:51,110 <module> 167 [04:46] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:51,612 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:51,648 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:51,652 check_movement 102 [{'center': [101.40481948852539, 141.9721646308899], 'label': 'car'}]
+2026-01-01 13:52:51,652 <module> 167 [04:45] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:52,154 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:52,299 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:52,303 check_movement 102 [{'center': [100.92427253723145, 141.84746885299683], 'label': 'car'}]
+2026-01-01 13:52:52,303 <module> 167 [04:45] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:52,805 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:52,844 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:52,852 check_movement 102 [{'center': [100.92427253723145, 141.84746885299683], 'label': 'car'}]
+2026-01-01 13:52:52,853 <module> 167 [04:44] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:53,355 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:53,449 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:53,482 check_movement 102 [{'center': [101.20938491821289, 142.70879793167114], 'label': 'car'}]
+2026-01-01 13:52:53,482 <module> 167 [04:44] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:53,984 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:54,006 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:54,010 check_movement 102 [{'center': [101.20938491821289, 142.70879793167114], 'label': 'car'}]
+2026-01-01 13:52:54,011 <module> 167 [04:43] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:54,513 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:54,527 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:54,531 check_movement 102 [{'center': [101.20938491821289, 142.70879793167114], 'label': 'car'}]
+2026-01-01 13:52:54,531 <module> 167 [04:43] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:55,032 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:55,049 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:55,053 check_movement 102 [{'center': [101.32226753234863, 141.9472050666809], 'label': 'car'}]
+2026-01-01 13:52:55,053 <module> 167 [04:42] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:55,556 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:55,588 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:55,592 check_movement 102 [{'center': [101.32226753234863, 141.9472050666809], 'label': 'car'}]
+2026-01-01 13:52:55,592 <module> 167 [04:41] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:56,094 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:56,114 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:56,119 check_movement 102 [{'center': [101.32226753234863, 141.9472050666809], 'label': 'car'}]
+2026-01-01 13:52:56,119 <module> 167 [04:41] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:56,621 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:56,643 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:56,656 check_movement 102 [{'center': [101.22977447509766, 142.56163930892944], 'label': 'car'}]
+2026-01-01 13:52:56,656 <module> 167 [04:40] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:57,158 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:57,179 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:57,183 check_movement 102 [{'center': [101.22977447509766, 142.56163930892944], 'label': 'car'}]
+2026-01-01 13:52:57,183 <module> 167 [04:40] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:57,686 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:57,705 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:57,716 check_movement 102 [{'center': [101.16045761108398, 141.47498512268066], 'label': 'car'}]
+2026-01-01 13:52:57,716 <module> 167 [04:39] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:58,219 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:58,234 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:58,244 check_movement 102 [{'center': [101.16045761108398, 141.47498512268066], 'label': 'car'}]
+2026-01-01 13:52:58,244 <module> 167 [04:39] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:58,746 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:58,762 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:52:58,768 check_movement 102 [{'center': [101.16045761108398, 141.47498512268066], 'label': 'car'}]
+2026-01-01 13:52:58,769 <module> 167 [04:38] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:59,271 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:59,291 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:59,296 check_movement 102 [{'center': [101.06797885894775, 141.3067765235901], 'label': 'car'}]
+2026-01-01 13:52:59,296 <module> 167 [04:38] Status: OK | Items: {'car': 1}
+2026-01-01 13:52:59,799 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:52:59,816 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:52:59,823 check_movement 102 [{'center': [101.06797885894775, 141.3067765235901], 'label': 'car'}]
+2026-01-01 13:52:59,823 <module> 167 [04:37] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:00,325 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:00,350 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:00,354 check_movement 102 [{'center': [101.23654270172119, 141.94175910949707], 'label': 'car'}]
+2026-01-01 13:53:00,354 <module> 167 [04:37] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:00,857 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:01,009 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:01,015 check_movement 102 [{'center': [101.23654270172119, 141.94175910949707], 'label': 'car'}]
+2026-01-01 13:53:01,015 <module> 167 [04:36] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:01,516 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:01,536 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:01,542 check_movement 102 [{'center': [101.16467761993408, 141.39578199386597], 'label': 'car'}]
+2026-01-01 13:53:01,543 <module> 167 [04:36] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:02,044 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:02,059 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:02,065 check_movement 102 [{'center': [101.16467761993408, 141.39578199386597], 'label': 'car'}]
+2026-01-01 13:53:02,065 <module> 167 [04:35] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:02,568 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:02,586 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:02,592 check_movement 102 [{'center': [101.16467761993408, 141.39578199386597], 'label': 'car'}]
+2026-01-01 13:53:02,592 <module> 167 [04:34] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:03,095 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:03,125 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 97
+2026-01-01 13:53:03,131 check_movement 102 [{'center': [100.8644962310791, 142.1817512512207], 'label': 'car'}]
+2026-01-01 13:53:03,131 <module> 167 [04:34] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:03,634 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:03,660 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 97
+2026-01-01 13:53:03,666 check_movement 102 [{'center': [100.8644962310791, 142.1817512512207], 'label': 'car'}]
+2026-01-01 13:53:03,666 <module> 167 [04:33] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:04,169 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:04,185 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 97
+2026-01-01 13:53:04,190 check_movement 102 [{'center': [100.8644962310791, 142.1817512512207], 'label': 'car'}]
+2026-01-01 13:53:04,191 <module> 167 [04:33] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:04,692 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:04,706 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:04,710 check_movement 102 [{'center': [100.95413780212402, 141.83062362670898], 'label': 'car'}]
+2026-01-01 13:53:04,711 <module> 167 [04:32] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:05,213 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:05,240 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:05,244 check_movement 102 [{'center': [100.95413780212402, 141.83062362670898], 'label': 'car'}]
+2026-01-01 13:53:05,244 <module> 167 [04:32] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:05,746 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:05,769 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:05,778 check_movement 102 [{'center': [101.05821800231934, 141.75232648849487], 'label': 'car'}]
+2026-01-01 13:53:05,778 <module> 167 [04:31] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:06,279 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:06,297 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:06,303 check_movement 102 [{'center': [101.05821800231934, 141.75232648849487], 'label': 'car'}]
+2026-01-01 13:53:06,303 <module> 167 [04:31] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:06,805 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:06,820 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:06,825 check_movement 102 [{'center': [101.05821800231934, 141.75232648849487], 'label': 'car'}]
+2026-01-01 13:53:06,825 <module> 167 [04:30] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:07,326 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:07,347 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:53:07,351 check_movement 102 [{'center': [101.0806655883789, 141.38664436340332], 'label': 'car'}]
+2026-01-01 13:53:07,351 <module> 167 [04:30] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:07,853 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:07,875 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:53:07,879 check_movement 102 [{'center': [101.0806655883789, 141.38664436340332], 'label': 'car'}]
+2026-01-01 13:53:07,880 <module> 167 [04:29] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:08,383 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:08,399 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:08,405 check_movement 102 [{'center': [101.24570846557617, 141.28297996520996], 'label': 'car'}]
+2026-01-01 13:53:08,405 <module> 167 [04:29] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:08,909 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:08,926 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:08,931 check_movement 102 [{'center': [101.24570846557617, 141.28297996520996], 'label': 'car'}]
+2026-01-01 13:53:08,931 <module> 167 [04:28] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:09,432 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:09,569 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:09,573 check_movement 102 [{'center': [101.49121189117432, 141.33937788009644], 'label': 'car'}]
+2026-01-01 13:53:09,574 <module> 167 [04:27] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:10,075 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:10,096 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:10,100 check_movement 102 [{'center': [101.49121189117432, 141.33937788009644], 'label': 'car'}]
+2026-01-01 13:53:10,100 <module> 167 [04:27] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:10,601 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:10,664 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:10,670 check_movement 102 [{'center': [101.49121189117432, 141.33937788009644], 'label': 'car'}]
+2026-01-01 13:53:10,670 <module> 167 [04:26] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:11,173 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:11,265 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:11,276 check_movement 102 [{'center': [101.49114322662354, 142.06118726730347], 'label': 'car'}]
+2026-01-01 13:53:11,276 <module> 167 [04:26] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:11,779 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:11,802 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:11,813 check_movement 102 [{'center': [101.49114322662354, 142.06118726730347], 'label': 'car'}]
+2026-01-01 13:53:11,813 <module> 167 [04:25] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:12,314 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:12,460 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:53:12,461 check_movement 102 [{'center': [100.87581157684326, 143.0359115600586], 'label': 'car'}]
+2026-01-01 13:53:12,461 <module> 167 [04:25] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:12,963 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:12,980 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:53:12,987 check_movement 102 [{'center': [100.87581157684326, 143.0359115600586], 'label': 'car'}]
+2026-01-01 13:53:12,987 <module> 167 [04:24] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:13,490 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:13,524 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 98
+2026-01-01 13:53:13,529 check_movement 102 [{'center': [100.87581157684326, 143.0359115600586], 'label': 'car'}]
+2026-01-01 13:53:13,529 <module> 167 [04:24] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:14,031 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:14,053 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:14,058 check_movement 102 [{'center': [100.81805896759033, 141.29560041427612], 'label': 'car'}]
+2026-01-01 13:53:14,058 <module> 167 [04:23] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:14,561 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:14,578 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:14,582 check_movement 102 [{'center': [100.81805896759033, 141.29560041427612], 'label': 'car'}]
+2026-01-01 13:53:14,582 <module> 167 [04:22] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:15,085 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:15,117 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:15,123 check_movement 102 [{'center': [101.16136264801025, 142.46662378311157], 'label': 'car'}]
+2026-01-01 13:53:15,123 <module> 167 [04:22] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:15,625 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:15,654 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:15,659 check_movement 102 [{'center': [101.16136264801025, 142.46662378311157], 'label': 'car'}]
+2026-01-01 13:53:15,659 <module> 167 [04:21] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:16,162 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:16,178 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:16,183 check_movement 102 [{'center': [101.16136264801025, 142.46662378311157], 'label': 'car'}]
+2026-01-01 13:53:16,183 <module> 167 [04:21] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:16,685 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:16,703 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 97
+2026-01-01 13:53:16,709 check_movement 102 [{'center': [100.95588874816895, 142.771390914917], 'label': 'car'}]
+2026-01-01 13:53:16,709 <module> 167 [04:20] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:17,211 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:17,227 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 97
+2026-01-01 13:53:17,232 check_movement 102 [{'center': [100.95588874816895, 142.771390914917], 'label': 'car'}]
+2026-01-01 13:53:17,232 <module> 167 [04:20] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:17,734 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:17,761 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:17,766 check_movement 102 [{'center': [100.36732387542725, 143.03687286376953], 'label': 'car'}]
+2026-01-01 13:53:17,766 <module> 167 [04:19] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:18,268 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:18,289 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:18,293 check_movement 102 [{'center': [100.36732387542725, 143.03687286376953], 'label': 'car'}]
+2026-01-01 13:53:18,293 <module> 167 [04:19] Status: OK | Items: {'car': 1}
+2026-01-01 13:53:18,795 _new_conn 241 Starting new HTTP connection (1): 192.168.100.123:5000
+2026-01-01 13:53:18,812 _make_request 544 http://192.168.100.123:5000 "GET /api/inventory HTTP/1.1" 200 99
+2026-01-01 13:53:18,818 check_movement 102 [{'center': [100.36732387542725, 143.03687286376953], 'label': 'car'}]
+2026-01-01 13:53:18,818 <module> 167 [04:18] Status: OK | Items: {'car': 1}
+Traceback (most recent call last):
+  File "/home/petri/PycharmProjects/BBs_watching/./movdet1.py", line 176, in <module>
+    time.sleep(sleeptime)
+KeyboardInterrupt
