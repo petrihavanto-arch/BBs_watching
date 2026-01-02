@@ -35,7 +35,7 @@ RAM_DISK = os.getenv("RAM_DISK")
 
 sleeptime = float(os.getenv("SLEEP_TIME"))
 
-MOVE_THRESHOLD = 10       # Sensitivity: lower is more sensitive
+MOVE_THRESHOLD = 25       # Sensitivity: lower is more sensitive
 
 valo_paalla = False
 
