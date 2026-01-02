@@ -132,7 +132,7 @@ class MovementMonitor:
             return False, {"error": str(e)}
 
 
-def is_nighttime(lat=60.20, lon=24.65):
+def is_nighttime(lat=60.20, lon=24.65): 
     """Returns True if the current local time is between sunset and sunrise."""
     sun = Sun(lat, lon)
 
