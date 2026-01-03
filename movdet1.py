@@ -7,7 +7,8 @@ import os
 from pathlib import Path
 
 from suntime import Sun
-from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta
 import logging
 
 from dotenv import load_dotenv
@@ -132,7 +133,7 @@ class MovementMonitor:
             return False, {"error": str(e)}
 
 
-def is_nighttime(lat=60.20, lon=24.65): 
+def is_nighttime(lat=60.20, lon=24.65):
     """Returns True if the current local time is between sunset and sunrise."""
     sun = Sun(lat, lon)
 
@@ -141,10 +142,10 @@ def is_nighttime(lat=60.20, lon=24.65):
     try:
         today_sr = sun.get_sunrise_time()
         today_ss = sun.get_sunset_time()
-        now = datetime.now(timezone.utc)
+        now = datetime.now(ZoneInfo("Europe/Helsinki"))
 
         # If it's before sunrise or after sunset, it's nighttime
-        if now < today_sr or now > today_ss:
+        if now < (today_sr - timedelta(hours=1)) or now > (today_ss + timedelta(hours=1)):
             return True
         return False
     except ValueError:
