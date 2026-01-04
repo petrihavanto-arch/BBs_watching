@@ -139,18 +139,32 @@ def is_nighttime(lat=60.20, lon=24.65):
 
     # Get today's sunrise and sunset in UTC
     # Note: suntime handles the solar math; we compare in UTC to avoid timezone headaches
+def is_nighttime(lat=60.20, lon=24.65):
+    """Returns True if the current time is between sunset+1h and sunrise-1h."""
+    sun = Sun(lat, lon)
+
     try:
+        # suntime returns UTC-aware datetime objects
         today_sr = sun.get_sunrise_time()
         today_ss = sun.get_sunset_time()
-        now = datetime.now(ZoneInfo("Europe/Helsinki"))
 
-        # If it's before sunrise or after sunset, it's nighttime
-        if now < (today_sr - timedelta(hours=1)) or now > (today_ss + timedelta(hours=1)):
+        # Get current time as UTC-aware to match the library
+        now_utc = datetime.now(ZoneInfo("UTC"))
+
+        # Define the threshold (Sunset + 1h until Sunrise - 1h)
+        night_start = today_ss + timedelta(hours=1)
+        night_end = today_sr - timedelta(hours=1)
+
+        # Logic: It is night if we are PAST tonight's sunset OR BEFORE today's sunrise
+        if now_utc > night_start or now_utc < night_end:
+            logging.debug(f"NIGHT: Now({now_utc}) is outside {night_end} and {night_start}")
             return True
+
+        logging.debug(f"DAY: Now({now_utc}) is between {night_end} and {night_start}")
         return False
+
     except ValueError:
-        # This handles 'Polar Day' or 'Polar Night' in Northern Finland
-        # where the sun might not set or rise at all.
+        # Handles Polar Day/Night if you ever take the setup to Lapland
         return False
 # --- EXECUTION ---
 
