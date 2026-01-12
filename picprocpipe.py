@@ -33,7 +33,7 @@ MIN_AREA = 500           # Minimum pixel size of motion
 COOLDOWN = 30            # Seconds between YOLO alerts
 
 logging.addLevelName(VERBOSE_LEVEL, "VERBOSE")
-logging.basicConfig(level=VERBOSE_LEVEL, format='%(levelname)s% - (asctime)s - %(funcName)s - %(lineno)d - %(message)s')
+logging.basicConfig(level=VERBOSE_LEVEL, format='%(levelname)s - %(asctime)s - %(funcName)s - %(lineno)d - %(message)s')
 logger = logging.getLogger(__name__)
 
 class LiveCamera:
