@@ -122,7 +122,10 @@ class MovementMonitor:
                                     self._tallenna_havaittu()
                                     valo_paalla = True
                                     if is_nighttime():
-                                        requests.get(LAMP_API_URL_ADD, timeout=30)
+                                        try:
+                                            requests.get(LAMP_API_URL_ADD, timeout=30)
+                                        except requests.exceptions.Timeout:
+                                             logging.info(f"LAMP_API_URL_ADD timed out")
 
 
             self.prev_entities = current_entities
@@ -183,7 +186,10 @@ while True:
     else:
         if valo_paalla:
             logging.debug(f"---------[00:00] ALERT: No movement detected----------")
-            requests.get(LAMP_API_URL_OFF, timeout=30)
+            try:
+                requests.get(LAMP_API_URL_OFF, timeout=30)
+            except requests.exceptions.Timeout:
+                logging.info(f"LAMP_API_URL_OFF timed out")
             logging.info("Valo pois")
             valo_paalla = False
 
