@@ -45,7 +45,7 @@ LAMP_API_URL_SET = f"http://{LAMP_S_IP}:{LAMP_S_PORT}/set"
 # --- Configuration ---
 ROI = (400, 300, 1500, 900)
 TARGET_ITEMS = {"person", "car"}
-N_PERSISTENCE = 5
+N_PERSISTENCE = 2
 MAX_LIGHT_CHANGE = 0.80
 MIN_AREA = 500
 COOLDOWN = 30
