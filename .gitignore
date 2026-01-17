@@ -4,6 +4,6 @@
 *.pt
 .idea/
 .env
-
+__pycache__
 
 
