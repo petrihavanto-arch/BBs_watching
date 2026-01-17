@@ -3,6 +3,9 @@ import numpy as np
 import time
 import logging
 import os
+import requests
+from datetime import datetime
+from pathlib import Path
 from ultralytics import YOLO
 from livecamera import LiveCamera
 
@@ -21,6 +24,7 @@ debug_level = os.getenv("DEBUG_LEVEL")
 
 YOLOMODEL = os.getenv("YOLOMODEL")
 
+RAM_DISK = os.getenv("RAM_DISK")
 
 # --- Force FFmpeg Timeouts (CRITICAL for RTSP) ---
 # This prevents cv2.VideoCapture from hanging indefinitely on a dead network
@@ -90,6 +94,29 @@ def run_inference(frame, model, targets, roi):
                 return True, result
     return False, None
 
+def cleanup_ramdisk(self, directory_path: str, keep_count: object = 10) -> None:
+        # 1. Path object for the directory
+        logging.debug(f'Siivotaan: {directory_path}')
+        path = Path(directory_path)
+
+        # 2. Get all .jpg and .jpeg files
+        # Using rglob if you want subdirectories, or glob for just the folder
+        files = list(path.glob('*.jp*g'))
+
+        # 3. Sort files by modification time (newest first)
+        # os.path.getmtime returns a timestamp; we sort descending
+        files.sort(key=os.path.getmtime, reverse=True)
+
+        # 4. Identify files to delete (everything after index 9)
+        to_delete = files[keep_count:]
+
+        # 5. Remove the files
+        for file in to_delete:
+            try:
+                file.unlink()
+                print(f"Deleted: {file.name}")
+            except Exception as e:
+                print(f"Error deleting {file.name}: {e}")
 
 # --- Main Application ---
 
@@ -140,7 +167,12 @@ def run_security_system():
                     if match_found:
                         logger.info("🎯 TARGET DETECTED IN ROI!")
                         filename = f"alert_{int(now)}.jpg"
+                        savepath = os.path.join(RAM_DISK, f'{datetime.now().strftime("%Y%m%d_%H%M%S")}_detection.jpg')
                         cv2.imwrite(filename, yolo_result.plot())
+                        try:
+                            requests.get(LAMP_API_URL_SET, timeout=30)
+                        except requests.exceptions.Timeout:
+                            logging.info(f"LAMP_API_URL_ADD timed out")
                         last_alert_time = now
 
                     motion_counter = 0
