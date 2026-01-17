@@ -28,7 +28,7 @@ RAM_DISK = os.getenv("RAM_DISK")
 
 # --- Force FFmpeg Timeouts (CRITICAL for RTSP) ---
 # This prevents cv2.VideoCapture from hanging indefinitely on a dead network
-os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;udp|timeout;5000000"
+os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp|timeout;5000000"
 
 # --- Environment & URL Setup ---
 USER = os.getenv("TP_USER", "admin")
