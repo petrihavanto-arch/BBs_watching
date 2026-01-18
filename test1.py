@@ -165,17 +165,13 @@ def run_security_system():
                 if (now - last_alert_time) > COOLDOWN:
                     match_found, yolo_result = run_inference(full_frame, model, TARGET_ITEMS, ROI)
                     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-                    savepath = os.path.join(RAM_DISK, f'{timestamp}_detection.jpg')
-                    cv2.imwrite(savepath, yolo_result.plot())
+
                     if match_found:
                         logger.info("🎯 TARGET DETECTED IN ROI!")
-
                         # Save to RAM Disk
                         savepath = os.path.join(RAM_DISK, f'{timestamp}_detection_hit.jpg')
                         cv2.imwrite(savepath, yolo_result.plot())
 
-                        # Manage RAM Disk space
-                        cleanup_ramdisk(RAM_DISK)
 
                         # Trigger IoT Lamp
                         try:
@@ -186,9 +182,15 @@ def run_security_system():
                             logger.error(f"Lamp Request Failed: {e}")
 
                         last_alert_time = now
+                    else:
+                        logger.info("Motion detected but no target match")
+                        # Save original frame without boxes
+                        savepath = os.path.join(RAM_DISK, f'{timestamp}_motion.jpg')
+                        cv2.imwrite(savepath, full_frame)
 
                     # Reset counter after an inference check to avoid double-triggers
                     motion_counter = 0
+                cleanup_ramdisk(RAM_DISK)
 
             time.sleep(0.20)
 

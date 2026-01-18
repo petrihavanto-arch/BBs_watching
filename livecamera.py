@@ -77,7 +77,6 @@ class LiveCamera:
         Safe for the main thread. No 'cap' access here.
         """
 
-        logging.debug("Kuva")
         with self.lock:
             return self.latest_frame
 
