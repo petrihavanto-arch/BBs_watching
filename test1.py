@@ -8,22 +8,37 @@ import os
 import requests
 from datetime import datetime
 
-from ultralytics import YOLO
-from livecamera import LiveCamera
-from cleanup_ramdisk import cleanup_ramdisk
-
 from dotenv import load_dotenv
 
 load_dotenv()
 
-debug_level = os.getenv('DEBUG_LEVEL_MOVDET', 'INFO')
+debug_level = os.getenv('DEBUG_LEVEL_MOVDET', 'DEBUG')
 
-logging.basicConfig(level=debug_level, format='%(levelname)s: %(message)s')
+# Configure logging FIRST, before importing/loading YOLO
+logging.basicConfig(
+    encoding='utf-8',
+    level=debug_level,
+    format='%(asctime)s %(message)s',
+    force=True  # Force reconfiguration even if already configured
+)
+
+# NOW import and configure YOLO
+from ultralytics import YOLO
+logging.getLogger('ultralytics').setLevel(logging.WARNING)
+model = YOLO("yolo11n.pt")
+
+from livecamera import LiveCamera
+from cleanup_ramdisk import cleanup_ramdisk
+
+# Create your logger
 logger = logging.getLogger(__name__)
+logger.setLevel(debug_level)
 
+logger.debug("This should now show up!")
 
-RAM_DISK = os.getenv("RAM_DISK")
-debug_level = os.getenv("DEBUG_LEVEL")
+# ... rest of your code
+
+logger.debug("This should now show up!")
 
 YOLOMODEL = os.getenv("YOLOMODEL")
 
@@ -54,6 +69,7 @@ MIN_AREA = 500
 COOLDOWN = 30
 
 WATCHDOG_TIMEOUT = 5.0  # Seconds before we declare the stream "frozen"
+logger.debug("Alustukst tehty")
 
 
 def preprocess_for_motion(frame, width=500):
@@ -103,9 +119,10 @@ def detect_motion(gray_frame, avg_background):
 
 def run_security_system():
     global RAM_DISK
+    global model
 
+    logger.debug("käynnistyy")
     cam = LiveCamera(RTSP_URL)
-    model = YOLO("yolo11n.pt")
 
     avg_bg = None
     motion_counter = 0
@@ -115,6 +132,7 @@ def run_security_system():
 
     try:
         while True:
+            logger.info("Haetaan frame")
             full_frame = cam.get_frame()
             if full_frame is None:
                 time.sleep(0.1)
@@ -130,13 +148,13 @@ def run_security_system():
 
             # 2. Filter Logic
             if massive_change:
-                logging.info("Light change/Global movement filtered.")
+                logger.info("Light change/Global movement filtered.")
                 motion_counter = 0
                 continue
 
             if has_motion:
                 motion_counter += 1
-                logging.info(f"Motion persisting: {motion_counter}")
+                logger.info(f"Motion persisting: {motion_counter}")
 
             else:
                 motion_counter = 0
@@ -146,12 +164,14 @@ def run_security_system():
                 now = time.time()
                 if (now - last_alert_time) > COOLDOWN:
                     match_found, yolo_result = run_inference(full_frame, model, TARGET_ITEMS, ROI)
+                    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                    savepath = os.path.join(RAM_DISK, f'{timestamp}_detection.jpg')
+                    cv2.imwrite(savepath, yolo_result.plot())
                     if match_found:
                         logger.info("🎯 TARGET DETECTED IN ROI!")
 
                         # Save to RAM Disk
-                        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-                        savepath = os.path.join(RAM_DISK, f'{timestamp}_detection.jpg')
+                        savepath = os.path.join(RAM_DISK, f'{timestamp}_detection_hit.jpg')
                         cv2.imwrite(savepath, yolo_result.plot())
 
                         # Manage RAM Disk space
@@ -170,7 +190,7 @@ def run_security_system():
                     # Reset counter after an inference check to avoid double-triggers
                     motion_counter = 0
 
-            time.sleep(0.01)
+            time.sleep(0.20)
 
 
     except KeyboardInterrupt:
@@ -180,4 +200,6 @@ def run_security_system():
 
 
 if __name__ == "__main__":
+    logger.debug("Main alkaa")
+
     run_security_system()

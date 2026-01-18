@@ -12,6 +12,7 @@ cv2.setNumThreads(0)
 os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;udp|timeout;5000000"
 
 logger = logging.getLogger(__name__)
+#logging.basicConfig(encoding='utf-8', format='%(asctime)s %(funcName)s %(lineno)d %(message)s')
 
 class LiveCamera:
     def __init__(self, url, watchdog_timeout=5.0):
@@ -75,6 +76,8 @@ class LiveCamera:
         """
         Safe for the main thread. No 'cap' access here.
         """
+
+        logging.debug("Kuva")
         with self.lock:
             return self.latest_frame
 
