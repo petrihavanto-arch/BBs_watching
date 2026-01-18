@@ -8,7 +8,7 @@ import os
 
 
 # Set FFmpeg options before the class is used
-os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp|timeout;5000000"
+os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;udp|timeout;5000000"
 
 #os.environ['OPENCV_LOG_LEVEL'] = 'OFF' # Hides OpenCV/FFmpeg C++ errors
 #os.environ['OPENCV_VIDEOIO_DEBUG'] = '0'
