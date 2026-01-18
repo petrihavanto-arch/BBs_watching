@@ -1,3 +1,5 @@
+#! /usr/bin/env python3
+
 import cv2
 import numpy as np
 import time
@@ -5,9 +7,10 @@ import logging
 import os
 import requests
 from datetime import datetime
-from pathlib import Path
+
 from ultralytics import YOLO
 from livecamera import LiveCamera
+from cleanup_ramdisk import cleanup_ramdisk
 
 from dotenv import load_dotenv
 
@@ -62,22 +65,6 @@ def preprocess_for_motion(frame, width=500):
     return gray
 
 
-def detect_motion(gray_frame, avg_background):
-    cv2.accumulateWeighted(gray_frame, avg_background, 0.5)
-    delta = cv2.absdiff(gray_frame, cv2.convertScaleAbs(avg_background))
-    thresh = cv2.threshold(delta, 25, 255, cv2.THRESH_BINARY)[1]
-    thresh = cv2.dilate(thresh, None, iterations=2)
-
-    change_percent = np.sum(thresh == 255) / thresh.size
-    if change_percent > MAX_LIGHT_CHANGE:
-        return False, True
-
-    cnts, _ = cv2.findContours(thresh.copy(), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    has_motion = any(cv2.contourArea(c) > MIN_AREA for c in cnts)
-
-    return has_motion, False
-
-
 def is_center_in_roi(box, roi):
     # YOLO box centers are [cx, cy, w, h]
     cx, cy, _, _ = box.xywh[0].tolist()
@@ -94,31 +81,25 @@ def run_inference(frame, model, targets, roi):
                 return True, result
     return False, None
 
-def cleanup_ramdisk(self, directory_path: str, keep_count: object = 10) -> None:
-        # 1. Path object for the directory
-        logging.debug(f'Siivotaan: {directory_path}')
-        path = Path(directory_path)
 
-        # 2. Get all .jpg and .jpeg files
-        # Using rglob if you want subdirectories, or glob for just the folder
-        files = list(path.glob('*.jp*g'))
+def detect_motion(gray_frame, avg_background):
+    # Low alpha (0.02) makes the background update slowly (less aggressive)
+    cv2.accumulateWeighted(gray_frame, avg_background, 0.02)
+    delta = cv2.absdiff(gray_frame, cv2.convertScaleAbs(avg_background))
+    thresh = cv2.threshold(delta, 25, 255, cv2.THRESH_BINARY)[1]
+    thresh = cv2.dilate(thresh, None, iterations=2)
 
-        # 3. Sort files by modification time (newest first)
-        # os.path.getmtime returns a timestamp; we sort descending
-        files.sort(key=os.path.getmtime, reverse=True)
+    change_percent = np.sum(thresh == 255) / thresh.size
+    if change_percent > MAX_LIGHT_CHANGE:
+        return False, True
+    cnts, _ = cv2.findContours(thresh.copy(), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    has_motion = any(cv2.contourArea(c) > MIN_AREA for c in cnts)
 
-        # 4. Identify files to delete (everything after index 9)
-        to_delete = files[keep_count:]
-
-        # 5. Remove the files
-        for file in to_delete:
-            try:
-                file.unlink()
-                print(f"Deleted: {file.name}")
-            except Exception as e:
-                print(f"Error deleting {file.name}: {e}")
+    return has_motion, False  #
 
 # --- Main Application ---
+
+
 
 def run_security_system():
     cam = LiveCamera(RTSP_URL)
@@ -163,21 +144,32 @@ def run_security_system():
                 now = time.time()
                 if (now - last_alert_time) > COOLDOWN:
                     match_found, yolo_result = run_inference(full_frame, model, TARGET_ITEMS, ROI)
-
                     if match_found:
                         logger.info("🎯 TARGET DETECTED IN ROI!")
-                        filename = f"alert_{int(now)}.jpg"
-                        savepath = os.path.join(RAM_DISK, f'{datetime.now().strftime("%Y%m%d_%H%M%S")}_detection.jpg')
-                        cv2.imwrite(filename, yolo_result.plot())
+
+                        # Save to RAM Disk
+                        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                        savepath = os.path.join(RAM_DISK, f'{timestamp}_detection.jpg')
+                        cv2.imwrite(savepath, yolo_result.plot())
+
+                        # Manage RAM Disk space
+                        cleanup_ramdisk(RAM_DISK)
+
+                        # Trigger IoT Lamp
                         try:
                             requests.get(LAMP_API_URL_SET, timeout=30)
                         except requests.exceptions.Timeout:
-                            logging.info(f"LAMP_API_URL_ADD timed out")
+                            logger.info("LAMP_API_URL_ADD timed out")
+                        except requests.exceptions.RequestException as e:
+                            logger.error(f"Lamp Request Failed: {e}")
+
                         last_alert_time = now
 
+                    # Reset counter after an inference check to avoid double-triggers
                     motion_counter = 0
 
-            time.sleep(0.05)
+            time.sleep(0.01)
+
 
     except KeyboardInterrupt:
         logger.info("Shutting down...")
