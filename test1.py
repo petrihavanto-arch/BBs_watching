@@ -102,6 +102,8 @@ def detect_motion(gray_frame, avg_background):
 
 
 def run_security_system():
+    global RAM_DISK
+
     cam = LiveCamera(RTSP_URL)
     model = YOLO("yolo11n.pt")
 

@@ -6,7 +6,7 @@ logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 logger = logging.getLogger(__name__)
 
 
-def cleanup_ramdisk(self, directory_path: str, keep_count: object = 10) -> None:
+def cleanup_ramdisk(directory_path: str, keep_count: object = 10) -> None:
     # 1. Path object for the directory
     logging.debug(f'Siivotaan: {directory_path}')
     path = Path(directory_path)

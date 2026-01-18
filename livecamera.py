@@ -4,73 +4,79 @@ import threading
 import logging
 import os
 
+# Disable OpenCL and multi-threading within OpenCV to prevent C++ level Segfaults
+cv2.ocl.setUseOpenCL(False)
+cv2.setNumThreads(0)
 
-
-
-# Set FFmpeg options before the class is used
-os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;udp|timeout;5000000"
-
-#os.environ['OPENCV_LOG_LEVEL'] = 'OFF' # Hides OpenCV/FFmpeg C++ errors
-#os.environ['OPENCV_VIDEOIO_DEBUG'] = '0'
+# Use TCP for stability
+os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp|timeout;5000000"
 
 logger = logging.getLogger(__name__)
 
 class LiveCamera:
     def __init__(self, url, watchdog_timeout=5.0):
         self.url = url
-        self.cap = None
         self.latest_frame = None
-        self.last_update_time = 0
         self.stopped = False
         self.watchdog_timeout = watchdog_timeout
 
-        # Start background thread immediately
-        self.thread = threading.Thread(target=self._update_loop, daemon=True)
+        # Internal state
+        self.last_success_time = time.time()
+        self.lock = threading.Lock()
+
+        # Start background thread
+        self.thread = threading.Thread(target=self._run, daemon=True)
         self.thread.start()
 
-    def _connect(self):
-        """Hard reset the VideoCapture object."""
-        if self.cap is not None:
-            self.cap.release()
-        logger.info(f"Connecting to RTSP Stream...")
-        self.cap = cv2.VideoCapture(self.url)
-        if not self.cap.isOpened():
-            logger.error("Failed to open RTSP stream.")
-            return False
-        self.last_update_time = time.time()
-        return True
+    def _run(self):
+        """
+        The ONLY thread that ever touches self.cap.
+        """
+        cap = None
 
-    def _update_loop(self):
-        """Background thread for continuous frame grabbing."""
         while not self.stopped:
-            if self.cap is None or not self.cap.isOpened():
-                if not self._connect():
-                    time.sleep(5)
-                    continue
-
-            if not self.cap.grab():
-                logger.warning("Stream grab failed. Reconnecting...")
-                time.sleep(2)
-                self._connect()
+            # 1. Connection Management
+            if cap is None or not cap.isOpened():
+                if cap is not None:
+                    cap.release()
+                logger.info("Connecting to RTSP...")
+                cap = cv2.VideoCapture(self.url)
+                self.last_success_time = time.time()
                 continue
 
-            success, frame = self.cap.retrieve()
+            # 2. Watchdog: Internal check
+            if (time.time() - self.last_success_time) > self.watchdog_timeout:
+                logger.warning("Watchdog: No frames received. Hard reset...")
+                cap.release()
+                cap = None
+                continue
+
+            # 3. Grabbing and Decoding
+            # grab() is the part that usually hangs; if it fails, we reset
+            if not cap.grab():
+                # Don't log this too often to avoid flooding
+                time.sleep(0.5)
+                continue
+
+            success, frame = cap.retrieve()
             if success:
-                self.latest_frame = frame
-                self.last_update_time = time.time()
+                with self.lock:
+                    self.latest_frame = frame.copy() # Copy to prevent memory corruption
+                self.last_success_time = time.time()
+
+            # Tiny sleep to yield to main thread
+            time.sleep(0.005)
+
+        # Cleanup on stop
+        if cap is not None:
+            cap.release()
 
     def get_frame(self):
-        """Returns the frame and performs the Watchdog check."""
-        if self.cap and self.cap.isOpened():
-            if (time.time() - self.last_update_time) > self.watchdog_timeout:
-                logger.warning("Watchdog: Stream frozen. Forcing reconnect...")
-                self.cap.release()
-                return None
-        return self.latest_frame
+        """
+        Safe for the main thread. No 'cap' access here.
+        """
+        with self.lock:
+            return self.latest_frame
 
     def stop(self):
         self.stopped = True
-        if self.cap:
-            self.cap.release()
-
-
