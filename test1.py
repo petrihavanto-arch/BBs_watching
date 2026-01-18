@@ -84,7 +84,7 @@ def run_inference(frame, model, targets, roi):
 
 def detect_motion(gray_frame, avg_background):
     # Low alpha (0.02) makes the background update slowly (less aggressive)
-    cv2.accumulateWeighted(gray_frame, avg_background, 0.1)
+    cv2.accumulateWeighted(gray_frame, avg_background, 0.02)
     delta = cv2.absdiff(gray_frame, cv2.convertScaleAbs(avg_background))
     thresh = cv2.threshold(delta, 25, 255, cv2.THRESH_BINARY)[1]
     thresh = cv2.dilate(thresh, None, iterations=2)
