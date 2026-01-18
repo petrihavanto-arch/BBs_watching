@@ -9,7 +9,7 @@ cv2.ocl.setUseOpenCL(False)
 cv2.setNumThreads(0)
 
 # Use TCP for stability
-os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;tcp|timeout;5000000"
+os.environ["OPENCV_FFMPEG_CAPTURE_OPTIONS"] = "rtsp_transport;udp|timeout;5000000"
 
 logger = logging.getLogger(__name__)
 

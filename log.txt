@@ -1,0 +1,3 @@
+7dd51e7:  alpha 0.02 -> 0.1 lopetti toiminnan kokonaan, ei havaitse liikettä. Palautus .02:n.
+671d8ef: "log" pois
+c25922a: 
