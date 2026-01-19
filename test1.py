@@ -25,7 +25,8 @@ logging.basicConfig(
 # NOW import and configure YOLO
 from ultralytics import YOLO
 logging.getLogger('ultralytics').setLevel(logging.WARNING)
-model = YOLO("yolo11n.pt")
+YOLOMODEL = os.getenv("YOLOMODEL")
+model = YOLO(YOLOMODEL)
 
 from livecamera import LiveCamera
 from cleanup_ramdisk import cleanup_ramdisk
@@ -34,13 +35,6 @@ from cleanup_ramdisk import cleanup_ramdisk
 logger = logging.getLogger(__name__)
 logger.setLevel(debug_level)
 
-logger.debug("This should now show up!")
-
-# ... rest of your code
-
-logger.debug("This should now show up!")
-
-YOLOMODEL = os.getenv("YOLOMODEL")
 
 RAM_DISK = os.getenv("RAM_DISK")
 
@@ -90,12 +84,19 @@ def is_center_in_roi(box, roi):
 
 def run_inference(frame, model, targets, roi):
     results = model(frame, verbose=False)
+    match_found = False
+
     for result in results:
         for box in result.boxes:
             label = model.names[int(box.cls[0])]
             if label in targets and is_center_in_roi(box, roi):
-                return True, result
-    return False, None
+                match_found = True
+                break
+        if match_found:
+            break
+
+    # Always return the first result (even if no matches)
+    return match_found, results[0] if results else None
 
 
 def detect_motion(gray_frame, avg_background):
@@ -132,7 +133,6 @@ def run_security_system():
 
     try:
         while True:
-            logger.info("Haetaan frame")
             full_frame = cam.get_frame()
             if full_frame is None:
                 time.sleep(0.1)
@@ -165,15 +165,18 @@ def run_security_system():
                 if (now - last_alert_time) > COOLDOWN:
                     match_found, yolo_result = run_inference(full_frame, model, TARGET_ITEMS, ROI)
                     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                    if yolo_result:
+                        if match_found:
+                            logger.debug("Löytyi")
+                            savepath = os.path.join(RAM_DISK, f'{timestamp}_detection_hit.jpg')
+                        else:
+                            logger.debug("Ei löytynyt")
+                            savepath = os.path.join(RAM_DISK, f'{timestamp}_detection_nohit.jpg')
+                        cv2.imwrite(savepath, yolo_result.plot())
+                        cleanup_ramdisk(RAM_DISK)
 
                     if match_found:
                         logger.info("🎯 TARGET DETECTED IN ROI!")
-                        # Save to RAM Disk
-                        savepath = os.path.join(RAM_DISK, f'{timestamp}_detection_hit.jpg')
-                        cv2.imwrite(savepath, yolo_result.plot())
-
-
-                        # Trigger IoT Lamp
                         try:
                             requests.get(LAMP_API_URL_SET, timeout=30)
                         except requests.exceptions.Timeout:
@@ -184,15 +187,12 @@ def run_security_system():
                         last_alert_time = now
                     else:
                         logger.info("Motion detected but no target match")
-                        # Save original frame without boxes
-                        savepath = os.path.join(RAM_DISK, f'{timestamp}_motion.jpg')
-                        cv2.imwrite(savepath, full_frame)
 
                     # Reset counter after an inference check to avoid double-triggers
                     motion_counter = 0
-                cleanup_ramdisk(RAM_DISK)
 
-            time.sleep(0.20)
+
+            time.sleep(0.02)
 
 
     except KeyboardInterrupt:
