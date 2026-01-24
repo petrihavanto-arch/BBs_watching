@@ -25,7 +25,7 @@ logging.basicConfig(
 # NOW import and configure YOLO
 from ultralytics import YOLO
 logging.getLogger('ultralytics').setLevel(logging.WARNING)
-YOLOMODEL = os.getenv("YOLOMODEL")
+YOLOMODEL = os.getenv("YOLOMODEL","yolo11n.pt")
 model = YOLO(YOLOMODEL)
 
 from livecamera import LiveCamera
