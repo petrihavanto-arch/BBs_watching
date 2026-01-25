@@ -192,7 +192,7 @@ def run_security_system():
                     motion_counter = 0
 
 
-            time.sleep(0.02)
+            time.sleep(0.1)
 
 
     except KeyboardInterrupt:
