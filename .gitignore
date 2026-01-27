@@ -4,6 +4,7 @@
 *.pt
 .idea/
 .env
+nohup.out
 __pycache__
 
 
