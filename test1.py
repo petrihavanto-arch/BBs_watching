@@ -7,7 +7,7 @@ import logging
 import os
 import requests
 from datetime import datetime
-
+from proccmdline_test import proccmdline
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -118,7 +118,7 @@ def detect_motion(gray_frame, avg_background):
 
 
 
-def run_security_system():
+def run_security_system(testi):
     global RAM_DISK
     global model
 
@@ -178,7 +178,8 @@ def run_security_system():
                     if match_found:
                         logger.info("🎯 TARGET DETECTED IN ROI!")
                         try:
-                            requests.get(LAMP_API_URL_SET, timeout=30)
+                            if not testi:
+                                requests.get(LAMP_API_URL_SET, timeout=30)
                         except requests.exceptions.Timeout:
                             logger.info("LAMP_API_URL_ADD timed out")
                         except requests.exceptions.RequestException as e:
@@ -203,5 +204,11 @@ def run_security_system():
 
 if __name__ == "__main__":
     logger.debug("Main alkaa")
-
-    run_security_system()
+    args = proccmdline()
+    if vars(args)["testi"]:
+        testitila=True
+        logger.debug("Testitila päällä - ei lampunohjausta")
+    else:
+        testitila=False
+        logger.debug("Normaali ajo - lampunhjaus käytössä")
+    run_security_system(testitila)
