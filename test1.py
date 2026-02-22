@@ -29,7 +29,7 @@ YOLOMODEL = os.getenv("YOLOMODEL","yolo11n.pt")
 model = YOLO(YOLOMODEL)
 
 from livecamera import LiveCamera
-from r45tanup_ramdisk import cleanup_ramdisk
+from cleanup_ramdisk import cleanup_ramdisk
 
 # Create your logger
 logger = logging.getLogger(__name__)
