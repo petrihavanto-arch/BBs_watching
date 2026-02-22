@@ -36,5 +36,8 @@ class LiveCamera:
 
     def get_frame(self):
         # The main loop calls this to get the latest without locking
-        return self.frame_queue[0] if self.frame_queue else None
+        if self.frame_queue:
+            return self.frame_queue[0]
+        else:
+            return None
 

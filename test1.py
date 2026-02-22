@@ -29,7 +29,7 @@ YOLOMODEL = os.getenv("YOLOMODEL","yolo11n.pt")
 model = YOLO(YOLOMODEL)
 
 from livecamera import LiveCamera
-from cleanup_ramdisk import cleanup_ramdisk
+from r45tanup_ramdisk import cleanup_ramdisk
 
 # Create your logger
 logger = logging.getLogger(__name__)
@@ -135,6 +135,7 @@ def run_security_system(testi):
         while True:
             full_frame = cam.get_frame()
             if full_frame is None:
+                logger.debug("Full_frame = None!")
                 time.sleep(0.1)
                 continue
 
