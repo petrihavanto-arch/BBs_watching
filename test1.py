@@ -210,8 +210,8 @@ if __name__ == "__main__":
     args = proccmdline()
     if vars(args)["testi"]:
         testitila=True
-        logger.debug("Testitila päällä - ei lampunohjausta")
+        logger.info("Testitila päällä - ei lampunohjausta")
     else:
         testitila=False
-        logger.debug("Normaali ajo - lampunhjaus käytössä")
+        logger.info("Normaali ajo - lampunhjaus käytössä")
     run_security_system(testitila)
