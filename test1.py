@@ -9,6 +9,8 @@ import requests
 from datetime import datetime
 from proccmdline_test import proccmdline
 from dotenv import load_dotenv
+import sdnotify
+n = sdnotify.SystemdNotifier()
 
 load_dotenv()
 
@@ -193,7 +195,7 @@ def run_security_system(testi):
                     # Reset counter after an inference check to avoid double-triggers
                     motion_counter = 0
 
-
+            n.notify("WATCHDOG=1")
             time.sleep(0.1)
 
 

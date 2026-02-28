@@ -1,0 +1,15 @@
+[Unit]
+Description=Security Camera System
+After=network.target
+
+[Service]
+Type=simple
+User=petri
+WorkingDirectory=/home/petri/PycharmProjects/BBs_watching
+ExecStart=/home/petri/PycharmProjects/BBs_watching/venv/bin/python ./test1.py
+Restart=always
+RestartSec=10
+WatchdogSec=120
+
+[Install]
+WantedBy=multi-user.target
