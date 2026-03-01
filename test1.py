@@ -140,6 +140,8 @@ def run_security_system(testi):
                 logger.debug("Full_frame = None!")
                 time.sleep(0.1)
                 continue
+            else:
+                n.notify("WATCHDOG=1")
 
             # 1. Motion Detection
             gray = preprocess_for_motion(full_frame)
@@ -195,7 +197,7 @@ def run_security_system(testi):
                     # Reset counter after an inference check to avoid double-triggers
                     motion_counter = 0
 
-            n.notify("WATCHDOG=1")
+
             time.sleep(0.1)
 
 
