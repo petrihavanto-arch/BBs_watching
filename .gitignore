@@ -1,3 +1,4 @@
+security.service
 .venv/
 *.jpg
 *.png
@@ -8,3 +9,4 @@ nohup.out
 __pycache__
 
 
+security.service
