@@ -10,6 +10,8 @@ class LiveCamera:
         self.frame_queue = deque(maxlen=1)
         self.stopped = False
         self.thread = threading.Thread(target=self._run, daemon=True)
+        self.last_frame_hash = None
+        self.last_change_time = time.time()
         self.thread.start()
 
     def _run(self):
@@ -26,6 +28,10 @@ class LiveCamera:
 
             if success:
                 # PUT IT HERE: This is thread-safe and incredibly fast
+                frame_hash = hash(frame.tobytes()[::1000])  # sample every 1000th byte, fast
+                if frame_hash != self.last_frame_hash:
+                    self.last_frame_hash = frame_hash
+                    self.last_change_time = time.time()
                 self.frame_queue.append(frame)
                 self.last_success_time = time.time()
 
@@ -36,8 +42,7 @@ class LiveCamera:
 
     def get_frame(self):
         # The main loop calls this to get the latest without locking
-        if self.frame_queue:
+        if self.frame_queue and (time.time() - self.last_change_time < 30):
             return self.frame_queue[0]
-        else:
-            return None
+        return None  # frames not changing, treat as dead stream
 
