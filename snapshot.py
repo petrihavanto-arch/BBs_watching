@@ -9,7 +9,7 @@ load_dotenv()
 # 2. Configuration (Use the 'Camera Account' username/password, NOT your email)
 USER = os.getenv("TP_USER")
 PASS = os.getenv("TP_PASS")
-IP = "192.168.100.159"
+IP = "192.168.100.151"
 
 # Use stream2 (720p) if stream1 (2K/4K) is too slow or timing out
 URL = f"rtsp://{USER}:{PASS}@{IP}:554/stream1"

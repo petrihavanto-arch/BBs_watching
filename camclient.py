@@ -3,7 +3,7 @@ from collections import Counter
 import time
 
 # The URL of your Raspberry Pi Flask server
-SERVER_URL = "http://192.168.100.136:5000/api/inventory"
+SERVER_URL = "http://192.168.100.158:5000/api/inventory"
 
 def get_remote_inventory():
     try:
