@@ -17,7 +17,7 @@ load_dotenv()
 
 USER = os.getenv("TP_USER")
 PASS = os.getenv("TP_PASS")
-IP = "192.168.100.158"
+IP = "192.168.100.151"
 RTSP_URL = f"rtsp://{USER}:{PASS}@{IP}:554/stream1"
 
 LAMP_S_IP=os.getenv("LAMP_SERVER_IP")
@@ -53,6 +53,7 @@ class LiveCamera:
             success, frame = self.cap.retrieve()
             if success:
                 self.latest_frame = frame
+                cv2.imwrite("/mnt/ramdisk/snapshot.jpg", frame)
 
     def get_frame(self):
         return self.latest_frame
@@ -118,12 +119,14 @@ def run_detector():
                 logger.info("Persistence threshold met. Analyzing with YOLO...")
 
                 results = model(frame, verbose=False)
+                cv2.imwrite("/mnt/ramdisk/1.jpg", results[0].plot())
+
                 # Use Set logic for clean list comparison
                 detected = {model.names[int(box.cls[0])] for r in results for box in r.boxes}
 
                 if not detected.isdisjoint(TARGET_ITEMS):
                     logger.info(f"MATCH FOUND: {detected & TARGET_ITEMS}")
-                    requests.get(LAMP_API_URL_SET, timeout=30)
+                    #requests.get(LAMP_API_URL_SET, timeout=30)
                     # You can return True here or trigger an external action
                     last_alert_time = current_time
                 else:

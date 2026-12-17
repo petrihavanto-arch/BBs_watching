@@ -30,7 +30,7 @@ logging.getLogger('ultralytics').setLevel(logging.WARNING)
 YOLOMODEL = os.getenv("YOLOMODEL","yolo11n.pt")
 model = YOLO(YOLOMODEL)
 
-from livecamera import LiveCamera
+from livecamera import LiveCamera, VideoFileCamera
 from cleanup_ramdisk import cleanup_ramdisk
 
 # Create your logger
@@ -120,12 +120,17 @@ def detect_motion(gray_frame, avg_background):
 
 
 
-def run_security_system(testi):
+def run_security_system(testi, video_file=None):
     global RAM_DISK
     global model
 
     logger.debug("käynnistyy")
-    cam = LiveCamera(RTSP_URL)
+    if video_file is not None:
+        cam = VideoFileCamera(video_file)
+        logger.info("Video input: %s (loops at end)", video_file)
+    else:
+        cam = LiveCamera(RTSP_URL)
+        logger.info("Camera input: %s", RTSP_URL)
 
     avg_bg = None
     motion_counter = 0
@@ -210,10 +215,9 @@ def run_security_system(testi):
 if __name__ == "__main__":
     logger.debug("Main alkaa")
     args = proccmdline()
-    if vars(args)["testi"]:
-        testitila=True
+    testitila = bool(args.testi or args.file)
+    if testitila:
         logger.info("Testitila päällä - ei lampunohjausta")
     else:
-        testitila=False
         logger.info("Normaali ajo - lampunhjaus käytössä")
-    run_security_system(testitila)
+    run_security_system(testitila, video_file=args.file)

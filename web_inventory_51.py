@@ -23,6 +23,7 @@ logging.basicConfig(encoding='utf-8', level=debug_level,format='%(asctime)s %(me
 
 USER = os.getenv("TP_USER")
 PASS = os.getenv("TP_PASS")
+YOLOMODEL = os.getenv("YOLOMODEL")
 IP = "192.168.100.151"
 RTSP_URL = f"rtsp://{USER}:{PASS}@{IP}:554/stream1"
 
@@ -59,7 +60,7 @@ class LiveCamera:
 
 # Initialize
 cam = LiveCamera(RTSP_URL)
-model = YOLO("yolo11n.pt")
+model = YOLO(YOLOMODEL)
 inventory_data = {}
 app = Flask(__name__)
 log = logging.getLogger('werkzeug')

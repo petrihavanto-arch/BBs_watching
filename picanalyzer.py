@@ -74,9 +74,9 @@ def cleanup_ramdisk(self, directory_path: str, keep_count: object = 10) -> None:
             print(f"Error deleting {file.name}: {e}")
 
 if __name__ == "__main__":
-    frame = cv2.imread("20221127_092119~2.jpg")
+    frame = cv2.imread("/home/petri/.cache/uv/archive-v0/L7Ql4orxBzhrmWmL/ultralytics/assets/zidane.jpg")
     retval = tutki(kuva=frame)
     print(retval['items'])
-    #cv2.imwrite(retval.w_boxes)
+    cv2.imwrite(retval.w_boxes)
     cv2.imshow("YOLO Detections",retval['pic'])
-    cv2.waitKey(5)
+    cv2.waitKey()
