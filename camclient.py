@@ -1,9 +1,16 @@
+import os
+
 import requests
 from collections import Counter
 import time
+from dotenv import load_dotenv
+load_dotenv()
 
+# Configuration
+RAM_DISK = os.getenv("RAM_DISK")
 # The URL of your Raspberry Pi Flask server
-SERVER_URL = "http://192.168.100.158:5000/api/inventory"
+SERVER_URL = os.getenv("SERVER_URL")
+SERVER_PORT = os.getenv("SERVER_PORT")
 
 def get_remote_inventory():
     try:
