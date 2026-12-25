@@ -27,7 +27,7 @@ def take_snapshot():
         ret, frame = cap.read()
 
         if ret:
-            cv2.imwrite("tapo_snapshot.jpg", frame)
+            cv2.imwrite("../tapo_snapshot.jpg", frame)
             print("Snapshot saved as tapo_snapshot.jpg")
         else:
             print("Error: Failed to grab frame from stream.")

@@ -7,7 +7,7 @@ import logging
 import os
 import requests
 from datetime import datetime
-from proccmdline_test import proccmdline
+from BitsNPieces.proccmdline_test import proccmdline
 from dotenv import load_dotenv
 import sdnotify
 n = sdnotify.SystemdNotifier()

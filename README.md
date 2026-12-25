@@ -88,7 +88,7 @@ sequenceDiagram
 | `test1.py` | Main motion-to-YOLO security flow for the current development path. | RTSP camera or MP4 file, environment variables, YOLO model | Writes hit/no-hit images to the ramdisk, sends watchdog notifications, optionally calls the lamp `/set` endpoint. |
 | `livecamera.py` | Threaded, latest-frame RTSP reader plus looping MP4 reader. | RTSP URL or local MP4 path | Supplies `get_frame()` to `test1.py`; suppresses an old stream by returning `None` if frames stop changing for 30 seconds. |
 | `cleanup_ramdisk.py` | Retains the newest non-hit and hit snapshots separately. | Directory path and keep count (default 10) | Deletes older `*_nohit.jp*g` and `*_hit.jp*g` files. |
-| `proccmdline_test.py` | Parses `test1.py` command-line arguments. | `-t/--testi`, `-f/--file` | Produces an argument namespace; a file forces test mode. |
+| `BitsNPieces/proccmdline_test.py` | Parses `test1.py` command-line arguments. | `-t/--testi`, `-f/--file` | Produces an argument namespace; a file forces test mode. |
 | `web_inventory_51.py` | Flask inventory server for camera IP `.151`, port `5001`. | Tapo RTSP stream | Publishes original/annotated JPGs and `/api/inventory`, and renders `templates/index.html`. |
 | `web_inventory_58.py` | Flask inventory server variant for camera IP `.158`. | Tapo RTSP stream | Intended to publish the same Flask routes as the `.51` version. |
 | `templates/index.html` | Browser dashboard for the inventory server. | `/api/inventory`, `/image/original`, `/image/annotated` | Shows annotated/original images and object counts. Expects a `counts`-style inventory object. |
@@ -96,10 +96,10 @@ sequenceDiagram
 | `movdet1.py` | Older polling monitor that compares YOLO entity centers with the inventory server. | `/api/inventory` and `/image/annotated` | Downloads snapshots, calls lamp `/add` or `/off`, and has a five-minute inactivity timer. |
 | `movdet2.py` | Alternative motion monitor that pulls original JPG frames from the inventory server. | `/image/original` | Performs OpenCV motion detection and optionally runs a separate YOLO target check before lamp `/set`. |
 | `picprocpipe.py` | Single-process RTSP prototype: OpenCV motion gate followed by YOLO. | Tapo RTSP stream | Writes `/mnt/ramdisk/1.jpg` and can call lamp `/set` (currently commented). |
-| `picanalyzer.py` | Small YOLO image-analysis helper. | Image frame/model variables | Intended to return detected labels, confidences, box centers, and an annotated frame. |
+| `BitsNPieces/picanalyzer.py` | Small YOLO image-analysis helper. | Image frame/model variables | Intended to return detected labels, confidences, box centers, and an annotated frame. |
 | `picserver.py` | Standalone HTTP gallery for JPG files in the ramdisk. | `$RAM_DISK`, `$ALL_PICS_PORT` | Serves a timestamp-style HTML gallery and `/images/<filename>`. |
 | `camclient.py` | Remote inventory API example client. | Hard-coded `http://192.168.100.158:5000/api/inventory` | Prints and performs `Counter` operations on returned data. |
-| `snapshot.py` | One-shot RTSP snapshot utility. | Tapo RTSP stream | Saves `tapo_snapshot.jpg` repeatedly (there is no frame-count break). |
+| `BitsNPieces/snapshot.py` | One-shot RTSP snapshot utility. | Tapo RTSP stream | Saves `tapo_snapshot.jpg` repeatedly (there is no frame-count break). |
 | `night.py` | Standalone solar nighttime helper for Helsinki-area coordinates. | UTC time, latitude/longitude | Prints whether it is nighttime and may be imported for day/night lamp decisions. |
 | `security.service.rpi` | systemd unit template for running `test1.py` on a Raspberry Pi. | `/home/petri/PycharmProjects/BBs_watching/venv` | Starts Python, restarts on failure, and enables systemd watchdog checks. |
 | `envtempl` | Example environment-variable template. | Shell/environment loader | Supplies camera, server, lamp, timing, and debug settings. |
@@ -142,7 +142,7 @@ The `.51` file uses a hard-coded `.151` camera and calls `app.run(..., port=5001
 
 ### Direct-camera family
 
-`test1.py`, `picprocpipe.py`, and `snapshot.py` connect directly to the Tapo RTSP stream. `test1.py` is the only direct-camera script that imports the reusable `livecamera.py` and `cleanup_ramdisk.py` modules. `picprocpipe.py` contains its own camera thread and motion implementation, while `snapshot.py` is a minimal capture utility.
+`test1.py`, `picprocpipe.py`, and `BitsNPieces/snapshot.py` connect directly to the Tapo RTSP stream. `test1.py` is the only direct-camera script that imports the reusable `livecamera.py` and `cleanup_ramdisk.py` modules. `picprocpipe.py` contains its own camera thread and motion implementation, while `BitsNPieces/snapshot.py` is a minimal capture utility.
 
 ## Configuration
 
@@ -233,9 +233,9 @@ This repository is in an experimental state. Several modules contain development
 - `picprocpipe.py` defines `run_detector()` but does not call it under `__main__`.
 - `web_inventory_58.py` starts its processing thread but does not call `app.run(...)`.
 - `movdet2.py` contains a syntax error at `if kuvastahaku()` and `kuvastahaku` is not callable.
-- `picanalyzer.py` references `frame` instead of its `kuva` argument and has incomplete `cv2.imwrite/cv2.imshow` calls.
+- `BitsNPieces/picanalyzer.py` references `frame` instead of its `kuva` argument and has incomplete `cv2.imwrite/cv2.imshow` calls.
 - `movdet1.py` defines `is_nighttime()` twice; the later definition replaces the first.
-- `snapshot.py` loops until the process is stopped and never breaks after one snapshot.
+- `BitsNPieces/snapshot.py` loops until the process is stopped and never breaks after one snapshot.
 - `camclient.py` reads an inventory wrapper object as a flat dictionary but returns it as a `Counter` only after converting the entire wrapper.
 - `templates/index.html` and `templates/index2.html` implement two different inventory JSON shapes.
 - `picserver.py` creates `HTTPServer` inside `__main__` but does not call `serve_forever()`, so it does not start listening.
